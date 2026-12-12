@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="assets/logo-navy.png" />
+    <title>Brilla App — The system for service businesses</title>
+    <meta name="description" content="The complete system for any service business — bookings, a client portal with card payments, an app for your crew, hours and pay. In English and Spanish. $24.99/mo, everything included." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f2f5f9;
+        --surface: #ffffff;
+        --surface-2: #e7edf5;
+        --ink: #0a1c30;
+        --ink-2: #45586e;
+        --line: #d2dce8;
+        --brand: #144e96;
+        --brand-strong: #0d3468;
+        --brand-soft: #dce9fa;
+        --amber: #ffb703;
+        --amber-ink: #43300a;
+        --danger: #c2432b;
+        --phone-shell: #0d1f36;
+        --phone-bg: #f5f7fa;
+        --phone-ink: #0d1f36;
+        --phone-ink-2: #54687e;
+        --phone-card: #ffffff;
+        --phone-line: #d8e2ee;
+        --shadow: 0 18px 44px rgba(8, 40, 28, .14);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #060f1c;
+          --surface: #0a1a2e;
+          --surface-2: #0e2440;
+          --ink: #e9f0fa;
+          --ink-2: #9db1c7;
+          --line: #14293f;
+          --brand: #2f8fe0;
+          --brand-strong: #6db3f2;
+          --brand-soft: #0f2c52;
+          --amber: #ffb703;
+          --amber-ink: #ffd97a;
+          --shadow: 0 18px 44px rgba(0, 0, 0, .5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Work Sans", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--brand-strong); }
+      h1, h2, h3, .display { font-family: "Bricolage Grotesque", "Work Sans", sans-serif; line-height: 1.08; letter-spacing: -.01em; margin: 0; }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in { display: flex; align-items: center; gap: 18px; min-height: 62px; }
+      .wordmark { display: flex; align-items: center; gap: 9px; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--ink); text-decoration: none; white-space: nowrap; flex: none; }
+      .wordmark svg { flex: none; }
+      .wordmark .app-word { color: var(--brand-strong); }
+      .topnav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+      .topnav a { color: var(--ink-2); text-decoration: none; font-weight: 500; padding: 10px 12px; border-radius: 10px; display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; }
+      .topnav a:hover { color: var(--ink); background: var(--surface-2); }
+      .topnav a.nav-cta { background: var(--brand); color: #fff; font-weight: 600; margin-left: 8px; }
+      .topnav a.nav-cta:hover { background: var(--brand-strong); color: #fff; }
+      @media (prefers-color-scheme: dark) { .topnav a.nav-cta { color: #081f3d; } .topnav a.nav-cta:hover { color: #081f3d; } }
+      @media (max-width: 720px) { .topnav a:not(.nav-cta) { display: none; } }
+      @media (max-width: 520px) {
+        .topbar-in { gap: 10px; }
+        .wordmark { font-size: 1.08rem; gap: 6px; }
+        .wordmark svg { width: 20px; height: 20px; }
+        .topnav a.nav-cta { padding: 9px 13px; margin-left: 4px; }
+        .page-lang { margin-left: 2px; }
+        .page-lang button { padding: 5px 9px; }
+      }
+
+
+      /* ---------- video explainer (public site) ---------- */
+      .video-sec { padding: 58px 0 6px; }
+      .video-sec h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 800; text-align: center; }
+      .video-sec .video-sub { text-align: center; color: var(--ink-2); max-width: 42em; margin: 12px auto 0; font-size: 1.06rem; }
+      .video-frame { max-width: 880px; margin: 28px auto 0; background: #0a1c30; border-radius: 20px; padding: 10px; box-shadow: 0 24px 60px rgba(10, 28, 48, .25); }
+      .video-frame video { width: 100%; display: block; border-radius: 12px; background: #000; aspect-ratio: 16 / 9; }
+      .video-fallback { display: none; }
+      .video-frame.no-video video { display: none; }
+      .video-frame.no-video .video-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; aspect-ratio: 16 / 9; border-radius: 12px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; background: linear-gradient(150deg, #144e96, #0a1c30); }
+      .video-note { text-align: center; color: var(--ink-2); margin-top: 16px; }
+      footer .foot-contact a { color: var(--brand-strong); font-weight: 600; text-decoration: none; }
+      footer .foot-contact a:hover { text-decoration: underline; }
+      /* ---------- buttons ---------- */
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 13px 24px; border-radius: 14px; font-weight: 600; font-size: 1.02rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit; }
+      .btn-demo { background: #0d3468; color: #fff; }
+      .btn-demo:hover { background: #144e96; }
+      .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { background: var(--surface-2); }
+      .btn svg { flex: none; }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 54px 0 30px; }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: start; }
+      @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; gap: 36px; } }
+      .hero h1 { font-size: clamp(2.35rem, 5.4vw, 3.7rem); font-weight: 800; }
+      .hero h1 .hl { color: var(--brand-strong); box-shadow: inset 0 -0.32em 0 var(--brand-soft); }
+      .hero .lede { font-size: 1.16rem; color: var(--ink-2); margin: 20px 0 0; max-width: 34em; }
+      .hero .lede strong { color: var(--ink); }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .proof-line { display: flex; gap: 10px; align-items: flex-start; margin-top: 26px; color: var(--ink-2); font-size: .97rem; max-width: 32em; }
+      .proof-line svg { flex: none; margin-top: 3px; }
+      .price-tag {
+        display: inline-flex; align-items: baseline; gap: 10px; margin-top: 30px;
+        background: var(--surface); border: 1.5px dashed var(--brand); border-radius: 14px; padding: 12px 18px;
+        transform: rotate(-1.2deg);
+      }
+      .price-tag .amount { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.9rem; color: var(--ink); }
+      .price-tag .per { color: var(--ink-2); font-weight: 500; }
+      .price-tag .incl { background: var(--amber); color: var(--amber-ink); font-weight: 700; font-size: .8rem; padding: 4px 9px; border-radius: 999px; }
+      @media (prefers-color-scheme: dark) { .price-tag .incl { color: #43300a; } }
+
+      /* ---------- phone demo ---------- */
+      .phone-col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+      .phone {
+        width: min(360px, 94vw); background: var(--phone-shell); border-radius: 46px; padding: 11px;
+        box-shadow: var(--shadow);
+      }
+      .phone-screen { background: var(--phone-bg); color: var(--phone-ink); border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; height: 640px; }
+      .phone-notch { width: 108px; height: 24px; background: var(--phone-shell); border-radius: 0 0 14px 14px; margin: 0 auto; flex: none; }
+      .app-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 8px; }
+      .app-head .biz { line-height: 1.15; }
+      .app-head .biz strong { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.06rem; display: block; }
+      .app-head .biz span { font-size: .76rem; color: var(--phone-ink-2); }
+      .lang-toggle { display: flex; background: #dfe7f0; border-radius: 999px; padding: 3px; }
+      .lang-toggle button { border: 0; background: transparent; font: inherit; font-size: .78rem; font-weight: 700; padding: 5px 12px; min-height: 32px; border-radius: 999px; cursor: pointer; color: #45586e; }
+      .lang-toggle button.on { background: #144e96; color: #fff; }
+      .page-lang { margin-left: 8px; background: var(--surface-2); flex: none; }
+      .page-lang button { color: var(--ink-2); }
+      .page-lang button.on { background: var(--brand); color: #fff; }
+      @media (prefers-color-scheme: dark) { .page-lang button.on { color: #081f3d; } }
+      .app-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 12px 10px; border-bottom: 1px solid var(--phone-line); }
+      .app-tabs button { border: 0; background: transparent; font: inherit; font-size: .82rem; font-weight: 600; color: var(--phone-ink-2); padding: 8px 10px; min-height: 38px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+      .app-tabs button.on { background: #144e96; color: #fff; }
+      .app-body { overflow-y: auto; padding: 14px 14px 20px; flex: 1; }
+      .app-panel[hidden] { display: none; }
+      .day-line { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--phone-ink-2); margin: 2px 2px 10px; }
+      .job { background: var(--phone-card); border: 1px solid var(--phone-line); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+      .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+      .job h4 { margin: 0; font-size: 1rem; font-family: "Bricolage Grotesque", sans-serif; }
+      .job .meta { font-size: .83rem; color: var(--phone-ink-2); margin-top: 2px; }
+      .badge { font-size: .7rem; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: #edf1f6; color: #45586e; white-space: nowrap; }
+      .badge.next { background: #fff3d1; color: #7a5200; }
+      .badge.doing { background: #dce9fa; color: #0d3468; }
+      .job .notes { font-size: .85rem; background: #f2f5f9; border-radius: 10px; padding: 9px 11px; margin-top: 10px; color: #2e3e52; }
+      .checklist { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+      .checklist button { width: 100%; display: flex; align-items: center; gap: 10px; border: 1px solid var(--phone-line); background: #fff; border-radius: 10px; padding: 9px 11px; min-height: 42px; font: inherit; font-size: .88rem; cursor: pointer; text-align: left; color: var(--phone-ink); }
+      .checklist .box { width: 21px; height: 21px; border-radius: 6px; border: 2px solid #b3c4da; flex: none; display: grid; place-items: center; color: #fff; font-size: .8rem; }
+      .checklist button.done .box { background: #144e96; border-color: #144e96; }
+      .checklist button.done .lbl { color: var(--phone-ink-2); text-decoration: line-through; }
+      .progress { height: 7px; background: #e4eaf2; border-radius: 99px; margin-top: 12px; overflow: hidden; }
+      .progress i { display: block; height: 100%; background: #144e96; border-radius: 99px; transition: width .3s ease; }
+      .progress-lbl { font-size: .76rem; color: var(--phone-ink-2); margin-top: 5px; }
+      .clock-btn { width: 100%; margin-top: 12px; border: 0; border-radius: 12px; min-height: 50px; font: inherit; font-weight: 700; font-size: .98rem; cursor: pointer; background: #144e96; color: #fff; }
+      .clock-btn.out { background: #c2432b; }
+      .clock-status { text-align: center; font-size: .85rem; font-weight: 600; color: #0d3468; margin-top: 9px; min-height: 1.2em; }
+      .portal-card, .stat-card, .inv-card { background: var(--phone-card); border: 1px solid var(--phone-line); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+      .portal-card h4, .stat-card h4, .inv-card h4 { margin: 0 0 4px; font-size: 1rem; font-family: "Bricolage Grotesque", sans-serif; }
+      .addon { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--phone-line); }
+      .addon:first-of-type { border-top: 0; }
+      .addon .a-name { font-size: .9rem; font-weight: 500; }
+      .addon .a-price { font-size: .82rem; color: var(--phone-ink-2); }
+      .addon button { border: 1.5px solid #144e96; color: #144e96; background: #fff; font: inherit; font-weight: 700; font-size: .82rem; border-radius: 999px; padding: 7px 14px; min-height: 38px; cursor: pointer; }
+      .addon button.added { background: #144e96; color: #fff; }
+      .total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1rem; padding-top: 10px; border-top: 2px solid var(--phone-line); margin-top: 4px; }
+      .pay-btn { width: 100%; margin-top: 12px; border: 0; border-radius: 12px; min-height: 50px; font: inherit; font-weight: 700; cursor: pointer; background: #0d1f36; color: #fff; }
+      .week-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--phone-line); font-size: .88rem; }
+      .week-row:first-of-type { border-top: 0; }
+      .week-row .d { width: 34px; font-weight: 600; color: var(--phone-ink-2); }
+      .week-row .bar { flex: 1; height: 9px; background: #e4eaf2; border-radius: 99px; overflow: hidden; }
+      .week-row .bar i { display: block; height: 100%; background: #144e96; }
+      .week-row .amt { font-weight: 700; min-width: 52px; text-align: right; }
+      .inv-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--phone-line); font-size: .9rem; }
+      .inv-row:first-of-type { border-top: 0; }
+      .stock { font-size: .74rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #edf1f6; color: #45586e; white-space: nowrap; }
+      .stock.low { background: #fde8e2; color: #a8321e; }
+      .demo-note { font-size: .82rem; color: var(--ink-2); text-align: center; max-width: 340px; }
+      .toast { position: sticky; bottom: 10px; margin: 4px 14px 12px; background: #0d1f36; color: #e9f0fa; font-size: .85rem; border-radius: 12px; padding: 11px 13px; display: none; }
+      .toast.show { display: block; }
+
+      /* ---------- trades strip ---------- */
+      .trades-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); margin-top: 44px; }
+      .trades-strip .wrap { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding-top: 16px; padding-bottom: 16px; }
+      .trades-strip .lead-in { font-weight: 700; margin-right: 6px; }
+      .chip { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 7px 14px; font-size: .92rem; font-weight: 500; }
+
+      /* ---------- sections ---------- */
+      section.block { padding: 74px 0 8px; }
+      .sec-head { max-width: 720px; }
+      .sec-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; }
+      .sec-head p { color: var(--ink-2); font-size: 1.08rem; margin: 14px 0 0; }
+      .sec-num { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; color: var(--brand-strong); font-size: .95rem; letter-spacing: .06em; }
+
+      /* features: numbered editorial rows */
+      .features { margin-top: 40px; border-top: 1px solid var(--line); }
+      .feature { display: grid; grid-template-columns: 64px 1fr 1.2fr; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: start; }
+      .feature .n { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--brand-strong); }
+      .feature h3 { font-size: 1.28rem; font-weight: 700; display: flex; gap: 10px; align-items: center; }
+      .feature h3 svg { flex: none; }
+      .feature p { margin: 0; color: var(--ink-2); }
+      @media (max-width: 760px) { .feature { grid-template-columns: 44px 1fr; } .feature p { grid-column: 2; } }
+
+      /* trades adaptation */
+      .trades-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; align-items: start; }
+      @media (max-width: 860px) { .trades-grid { grid-template-columns: 1fr; } }
+      .photo-card { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+      .photo-card img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/3; }
+      .photo-card figcaption { background: var(--surface); padding: 13px 16px; font-size: .92rem; color: var(--ink-2); border: 1px solid var(--line); border-top: 0; }
+      .trade-list { list-style: none; margin: 0; padding: 0; }
+      .trade-list li { padding: 15px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 168px 1fr; gap: 14px; }
+      .trade-list li:first-child { padding-top: 0; }
+      .trade-list strong { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.05rem; }
+      .trade-list span { color: var(--ink-2); }
+      @media (max-width: 560px) { .trade-list li { grid-template-columns: 1fr; gap: 2px; } }
+
+      /* proof band */
+      .proof-band { margin-top: 74px; background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+      @media (max-width: 860px) { .proof-grid { grid-template-columns: 1fr; } }
+      .proof-grid img { width: 100%; height: 100%; object-fit: cover; min-height: 300px; }
+      .proof-copy { padding: 52px 44px; display: flex; flex-direction: column; justify-content: center; }
+      @media (max-width: 860px) { .proof-copy { padding: 36px 20px 44px; } }
+      .proof-copy h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 800; }
+      .proof-copy p { color: var(--ink-2); margin: 16px 0 0; }
+      .proof-stats { display: flex; gap: 30px; margin-top: 28px; flex-wrap: wrap; }
+      .proof-stats div strong { display: block; font-family: "Bricolage Grotesque", sans-serif; font-size: 1.5rem; font-weight: 800; }
+      .proof-stats div span { font-size: .9rem; color: var(--ink-2); }
+
+      /* pricing */
+      .price-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 30px; margin-top: 40px; align-items: start; }
+      @media (max-width: 900px) { .price-layout { grid-template-columns: 1fr; } }
+      .price-card { background: var(--ink); color: var(--bg); border-radius: var(--radius); padding: 32px 30px; }
+      @media (prefers-color-scheme: dark) { .price-card { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); } }
+      .price-card .p-name { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.05rem; opacity: .85; }
+      .price-card .p-amount { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 3.4rem; line-height: 1; margin: 12px 0 2px; }
+      .price-card .p-amount small { font-size: 1.1rem; font-weight: 600; opacity: .8; }
+      .price-card ul { list-style: none; margin: 22px 0 26px; padding: 0; display: grid; gap: 10px; }
+      .price-card li { display: flex; gap: 10px; align-items: flex-start; font-size: .99rem; }
+      .price-card li svg { flex: none; margin-top: 3px; }
+      .price-card .btn { width: 100%; }
+      .price-card .fine { font-size: .85rem; opacity: .75; margin-top: 14px; text-align: center; }
+      .calc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; margin-top: 30px; }
+      .calc h3 { font-size: 1.2rem; font-weight: 700; }
+      .calc label { display: block; font-weight: 600; margin-top: 16px; }
+      .calc input[type="range"] { width: 100%; accent-color: var(--brand); min-height: 36px; }
+      .calc .calc-out { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 10px; }
+      .calc .calc-out div strong { display: block; font-family: "Bricolage Grotesque", sans-serif; font-size: 1.7rem; font-weight: 800; color: var(--brand-strong); }
+      .calc .calc-out div span { font-size: .9rem; color: var(--ink-2); }
+      .calc .paying { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.3rem; }
+
+      /* comparison table */
+      .compare { margin-top: 34px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      .compare table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+      .compare th, .compare td { padding: 15px 18px; text-align: left; border-top: 1px solid var(--line); vertical-align: top; }
+      .compare thead th { border-top: 0; font-family: "Bricolage Grotesque", sans-serif; font-size: 1.05rem; background: var(--surface-2); }
+      .compare th.brilla-col { background: var(--brand); color: #fff; }
+      @media (prefers-color-scheme: dark) { .compare th.brilla-col { color: #081f3d; } }
+      .compare td.brilla-col { background: var(--brand-soft); font-weight: 600; }
+      .compare .yes { color: var(--brand-strong); font-weight: 700; }
+      .compare .no { color: var(--ink-2); }
+      .compare .price-cell { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.15rem; }
+      .compare-note { font-size: .85rem; color: var(--ink-2); margin-top: 10px; }
+      @media (max-width: 680px) {
+        .compare thead { display: none; }
+        .compare table, .compare tbody, .compare tr, .compare td { display: block; width: 100%; }
+        .compare tr { border-top: 1px solid var(--line); padding: 8px 0; }
+        .compare tr:first-child { border-top: 0; }
+        .compare td { border-top: 0; padding: 7px 18px; display: flex; justify-content: space-between; gap: 16px; }
+        .compare td::before { content: attr(data-th); font-weight: 600; color: var(--ink-2); }
+        .compare td.row-head { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.05rem; }
+        .compare td.row-head::before { content: ""; }
+      }
+
+      /* steps */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+      @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+      .step { border-top: 3px solid var(--brand); padding-top: 18px; }
+      .step .s-n { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; color: var(--brand-strong); }
+      .step h3 { font-size: 1.22rem; font-weight: 700; margin-top: 6px; }
+      .step p { color: var(--ink-2); margin: 8px 0 0; }
+
+      /* faq */
+      .faq { margin-top: 36px; max-width: 820px; }
+      .faq details { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; margin-bottom: 10px; }
+      .faq summary { cursor: pointer; font-weight: 600; padding: 16px 20px; min-height: 52px; display: flex; align-items: center; list-style: none; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq details p { margin: 0; padding: 0 20px 18px; color: var(--ink-2); }
+
+      /* final cta + footer */
+      .final { margin-top: 84px; background: var(--ink); color: var(--bg); }
+      @media (prefers-color-scheme: dark) { .final { background: var(--surface-2); color: var(--ink); border-top: 1px solid var(--line); } }
+      .final .wrap { padding-top: 64px; padding-bottom: 64px; text-align: center; }
+      .final h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; max-width: 18em; margin: 0 auto; }
+      .final p { opacity: .82; max-width: 36em; margin: 16px auto 0; }
+      .final .cta-row { justify-content: center; }
+      footer { padding: 26px 0 34px; color: var(--ink-2); font-size: .9rem; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+    </style>
+  </head>
+  <body>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="wordmark" href="#top" aria-label="Brilla App">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z" fill="#144e96"/><path d="M19 15l.8 2.7L22.5 18.5l-2.7.8L19 22l-.8-2.7-2.7-.8 2.7-.8L19 15z" fill="#ffb703"/></svg>
+          Brilla&nbsp;<span class="app-word">App</span>
+        </a>
+        <nav class="topnav">
+          <a href="#video" data-i18n="nav-video">Video</a>
+          <a href="#funciones" data-i18n="nav-features">Funciones</a>
+          <a href="#oficios" data-i18n="nav-trades">Giros</a>
+          <a href="#precio" data-i18n="nav-price">Precio</a>
+          <a href="#preguntas" data-i18n="nav-faq">Preguntas</a>
+          <div class="lang-toggle page-lang" role="group" aria-label="Idioma / Language"><button type="button" data-pagelang="es">ES</button><button type="button" class="on" data-pagelang="en">EN</button></div>
+          <a class="nav-cta" href="https://app.brillaapp.com" target="_blank" rel="noopener" data-i18n="nav-demo">Ver demo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ================= HERO ================= -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <h1 data-i18n="h1">Tu negocio de servicios, <span class="hl">en orden</span> — de la reserva al cobro.</h1>
+            <p class="lede" data-i18n="lede">Brilla App es el sistema completo para negocios de servicios: <strong>reservas, portal del cliente con pago con tarjeta, app para tu equipo con los trabajos en orden, checklists, horas y pago</strong>. Sirve para cualquier negocio que trabaje con citas, clientes y un equipo — y también para servicios a domicilio. En español y en inglés, porque tu equipo y tus clientes no siempre hablan el mismo idioma.</p>
+            <div class="cta-row">
+              <a class="btn btn-demo" href="https://app.brillaapp.com" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"/></svg>
+                <span data-i18n="cta-demo">Ver la demo en vivo</span>
+              </a>
+              <a class="btn btn-ghost" href="#video" data-i18n="cta-how">Ver cómo funciona</a>
+            </div>
+            <div class="price-tag" aria-label="Precio: 24.99 dólares al mes, todo incluido">
+              <span class="amount">$24.99</span><span class="per" data-i18n="tag-per">/mes</span><span class="incl" data-i18n="tag-incl">TODO INCLUIDO</span>
+            </div>
+            <div class="proof-line">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#144e96" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span data-i18n="proof-line">No es una idea en papel: <strong>ya está funcionando todos los días en una compañía real de servicios en Orlando, Florida</strong> — agendando trabajos, marcando horas y cobrando.</span>
+            </div>
+          </div>
+
+          <!-- ========= INTERACTIVE DEMO PHONE ========= -->
+          <div class="phone-col" id="demo">
+            <div class="phone" role="region" aria-label="Demo interactiva de Brilla App">
+              <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="app-head">
+                  <div class="biz">
+                    <strong>Brilla App</strong>
+                    <span data-es="Panel de tu negocio" data-en="Your business panel">Panel de tu negocio</span>
+                  </div>
+                  <div class="lang-toggle" role="group" aria-label="Idioma de la app">
+                    <button type="button" class="on" data-setlang="es">ES</button>
+                    <button type="button" data-setlang="en">EN</button>
+                  </div>
+                </div>
+                <div class="app-tabs" role="tablist">
+                  <button type="button" role="tab" class="on" data-panel="agenda" data-es="Agenda" data-en="Schedule">Agenda</button>
+                  <button type="button" role="tab" data-panel="portal" data-es="Portal cliente" data-en="Client portal">Portal cliente</button>
+                  <button type="button" role="tab" data-panel="ingresos" data-es="Ingresos" data-en="Income">Ingresos</button>
+                  <button type="button" role="tab" data-panel="admin" data-es="Admin" data-en="Admin">Admin</button>
+                </div>
+                <div class="app-body">
+                  <!-- AGENDA -->
+                  <section class="app-panel" data-panel-body="agenda">
+                    <p class="day-line" data-es="Hoy · Trabajos en orden" data-en="Today · Jobs in order">Hoy · Trabajos en orden</p>
+                    <article class="job">
+                      <div class="job-top">
+                        <div>
+                          <h4 data-es="Limpieza profunda" data-en="Deep cleaning">Limpieza profunda</h4>
+                          <p class="meta" data-es="Casa 3 hab · 2 baños · Winter Park" data-en="Home 3 bed · 2 bath · Winter Park">Casa 3 hab · 2 baños · Winter Park</p>
+                          <p class="meta" data-es="Llegada 8:00–9:00 AM · Equipo 1" data-en="Arrival 8:00–9:00 AM · Crew 1">Llegada 8:00–9:00 AM · Equipo 1</p>
+                        </div>
+                        <span class="badge next" data-badge="job1" data-es="Siguiente" data-en="Next">Siguiente</span>
+                      </div>
+                      <p class="notes" data-es="Notas: el cliente dejó la llave en la caja con código. Perro amable en el patio." data-en="Notes: client left the key in the lockbox. Friendly dog in the yard.">Notas: el cliente dejó la llave en la caja con código. Perro amable en el patio.</p>
+                      <ul class="checklist" id="checklist">
+                        <li><button type="button"><span class="box"></span><span class="lbl" data-es="Cocina y encimeras" data-en="Kitchen &amp; counters">Cocina y encimeras</span></button></li>
+                        <li><button type="button"><span class="box"></span><span class="lbl" data-es="Baños completos" data-en="Full bathrooms">Baños completos</span></button></li>
+                        <li><button type="button"><span class="box"></span><span class="lbl" data-es="Polvo y superficies" data-en="Dusting &amp; surfaces">Polvo y superficies</span></button></li>
+                        <li><button type="button"><span class="box"></span><span class="lbl" data-es="Pisos: aspirar y trapear" data-en="Floors: vacuum &amp; mop">Pisos: aspirar y trapear</span></button></li>
+                      </ul>
+                      <div class="progress"><i id="checkProgress" style="width:0%"></i></div>
+                      <p class="progress-lbl"><span id="checkCount">0/4</span> · <span data-es="checklist del trabajo" data-en="job checklist">checklist del trabajo</span></p>
+                      <button type="button" class="clock-btn" id="clockBtn" data-es="Marcar entrada" data-en="Clock in">Marcar entrada</button>
+                      <p class="clock-status" id="clockStatus" aria-live="polite"></p>
+                    </article>
+                    <article class="job">
+                      <div class="job-top">
+                        <div>
+                          <h4 data-es="Corte de grama" data-en="Lawn mowing">Corte de grama</h4>
+                          <p class="meta" data-es="Ruta norte · 12:30 PM · Equipo 2" data-en="North route · 12:30 PM · Crew 2">Ruta norte · 12:30 PM · Equipo 2</p>
+                        </div>
+                        <span class="badge" data-es="En espera" data-en="Waiting">En espera</span>
+                      </div>
+                    </article>
+                    <article class="job">
+                      <div class="job-top">
+                        <div>
+                          <h4 data-es="Servicio de piscina" data-en="Pool service">Servicio de piscina</h4>
+                          <p class="meta" data-es="Ruta semanal · 2:00 PM · Equipo 1" data-en="Weekly route · 2:00 PM · Crew 1">Ruta semanal · 2:00 PM · Equipo 1</p>
+                        </div>
+                        <span class="badge" data-es="En espera" data-en="Waiting">En espera</span>
+                      </div>
+                    </article>
+                  </section>
+
+                  <!-- PORTAL -->
+                  <section class="app-panel" data-panel-body="portal" hidden>
+                    <p class="day-line" data-es="Lo que ve tu cliente" data-en="What your client sees">Lo que ve tu cliente</p>
+                    <article class="portal-card">
+                      <h4 data-es="Tu próxima visita" data-en="Your next visit">Tu próxima visita</h4>
+                      <p class="meta" style="font-size:.86rem;color:var(--phone-ink-2)" data-es="Limpieza estándar · Martes 9:00 AM · Equipo asignado" data-en="Standard cleaning · Tuesday 9:00 AM · Crew assigned">Limpieza estándar · Martes 9:00 AM · Equipo asignado</p>
+                      <div class="addon">
+                        <div><div class="a-name" data-es="Interior del horno" data-en="Inside the oven">Interior del horno</div><div class="a-price">+$25</div></div>
+                        <button type="button" class="addon-btn" data-price="25" data-es="Agregar" data-en="Add">Agregar</button>
+                      </div>
+                      <div class="addon">
+                        <div><div class="a-name" data-es="Interior de la nevera" data-en="Inside the fridge">Interior de la nevera</div><div class="a-price">+$25</div></div>
+                        <button type="button" class="addon-btn" data-price="25" data-es="Agregar" data-en="Add">Agregar</button>
+                      </div>
+                      <div class="addon">
+                        <div><div class="a-name" data-es="Ventanas interiores (×4)" data-en="Interior windows (×4)">Ventanas interiores (×4)</div><div class="a-price">+$20</div></div>
+                        <button type="button" class="addon-btn" data-price="20" data-es="Agregar" data-en="Add">Agregar</button>
+                      </div>
+                      <div class="total-row"><span data-es="Total de la visita" data-en="Visit total">Total de la visita</span><span id="portalTotal">$150</span></div>
+                      <button type="button" class="pay-btn" id="payBtn" data-es="Pagar con tarjeta" data-en="Pay by card">Pagar con tarjeta</button>
+                      <p class="clock-status" id="payStatus" aria-live="polite"></p>
+                    </article>
+                    <article class="portal-card">
+                      <h4 data-es="Recibo de tu última visita" data-en="Your last visit receipt">Recibo de tu última visita</h4>
+                      <p style="font-size:.86rem;color:var(--phone-ink-2);margin:0" data-es="Limpieza estándar — $150 · Pagado con tarjeta · Recibo enviado a tu correo" data-en="Standard cleaning — $150 · Paid by card · Receipt sent to your email">Limpieza estándar — $150 · Pagado con tarjeta · Recibo enviado a tu correo</p>
+                    </article>
+                  </section>
+
+                  <!-- INGRESOS -->
+                  <section class="app-panel" data-panel-body="ingresos" hidden>
+                    <p class="day-line" data-es="Esta semana · Lun a Dom" data-en="This week · Mon to Sun">Esta semana · Lun a Dom</p>
+                    <article class="stat-card">
+                      <h4 data-es="Ingresos cotizados" data-en="Quoted income">Ingresos cotizados</h4>
+                      <div class="week-row"><span class="d">Lun</span><span class="bar"><i style="width:62%"></i></span><span class="amt">$310</span></div>
+                      <div class="week-row"><span class="d">Mar</span><span class="bar"><i style="width:80%"></i></span><span class="amt">$400</span></div>
+                      <div class="week-row"><span class="d">Mié</span><span class="bar"><i style="width:45%"></i></span><span class="amt">$225</span></div>
+                      <div class="week-row"><span class="d">Jue</span><span class="bar"><i style="width:92%"></i></span><span class="amt">$460</span></div>
+                      <div class="week-row"><span class="d">Vie</span><span class="bar"><i style="width:100%"></i></span><span class="amt">$500</span></div>
+                      <div class="week-row"><span class="d">Sáb</span><span class="bar"><i style="width:70%"></i></span><span class="amt">$350</span></div>
+                      <div class="total-row"><span data-es="Total de la semana" data-en="Week total">Total de la semana</span><span>$2,245</span></div>
+                    </article>
+                    <article class="stat-card">
+                      <h4 data-es="Horas del equipo" data-en="Crew hours">Horas del equipo</h4>
+                      <p style="font-size:.9rem;margin:0;color:var(--phone-ink-2)" data-es="Equipo 1: 38.5 h · Equipo 2: 41 h (1 h extra al 1.5×, calculada sola)" data-en="Crew 1: 38.5 h · Crew 2: 41 h (1 overtime hour at 1.5×, calculated automatically)">Equipo 1: 38.5 h · Equipo 2: 41 h (1 h extra al 1.5×, calculada sola)</p>
+                    </article>
+                  </section>
+
+                  <!-- ADMIN -->
+                  <section class="app-panel" data-panel-body="admin" hidden>
+                    <p class="day-line" data-es="Administración" data-en="Administration">Administración</p>
+                    <article class="inv-card">
+                      <h4 data-es="Inventario y productos" data-en="Inventory &amp; supplies">Inventario y productos</h4>
+                      <div class="inv-row"><span data-es="Desengrasante" data-en="Degreaser">Desengrasante</span><span class="stock">12</span></div>
+                      <div class="inv-row"><span data-es="Paños de microfibra" data-en="Microfiber cloths">Paños de microfibra</span><span class="stock">30</span></div>
+                      <div class="inv-row"><span data-es="Guantes (caja)" data-en="Gloves (box)">Guantes (caja)</span><span class="stock low" data-es="Quedan 2 · Pedir" data-en="Only 2 left · Reorder">Quedan 2 · Pedir</span></div>
+                      <div class="inv-row"><span data-es="Cloro para piscinas" data-en="Pool chlorine">Cloro para piscinas</span><span class="stock">8</span></div>
+                    </article>
+                    <article class="inv-card">
+                      <h4 data-es="Permisos del equipo" data-en="Crew permissions">Permisos del equipo</h4>
+                      <div class="inv-row"><span data-es="El equipo ve los precios" data-en="Crew can see prices">El equipo ve los precios</span><span class="stock" data-es="Solo admin" data-en="Admin only">Solo admin</span></div>
+                      <div class="inv-row"><span data-es="Gastos fijos del mes" data-en="Monthly fixed costs">Gastos fijos del mes</span><span class="stock">$486</span></div>
+                    </article>
+                  </section>
+                </div>
+                <div class="toast" id="demoToast" role="status"></div>
+              </div>
+            </div>
+            <p class="demo-note" data-i18n="demo-note">Demo interactiva: toca las pestañas, el checklist, el botón de entrada y el interruptor ES/EN. Los datos son de ejemplo.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TRADES STRIP ================= -->
+      <div class="trades-strip">
+        <div class="wrap">
+          <span class="lead-in" data-i18n="strip-lead">Hecha para:</span>
+          <span class="chip" data-i18n="chip-cleaning">Limpieza de casas</span>
+          <span class="chip">Lawn care</span>
+          <span class="chip" data-i18n="chip-pools">Piscinas</span>
+          <span class="chip">Pressure washing</span>
+          <span class="chip">Handyman</span>
+          <span class="chip" data-i18n="chip-plumbing">Plomería</span>
+          <span class="chip">HVAC</span>
+          <span class="chip" data-i18n="chip-painting">Pintura</span>
+          <span class="chip">Pest control</span>
+          <span class="chip">Mobile detailing</span>
+          <span class="chip">Moving &amp; junk removal</span>
+        </div>
+      </div>
+
+      <!-- ================= FEATURES ================= -->
+      <!-- ================= VIDEO EXPLAINER ================= -->
+      <section class="video-sec" id="video">
+        <div class="wrap">
+          <h2 data-i18n="video-h2">Mira cómo funciona, en minutos</h2>
+          <p class="video-sub" data-i18n="video-p">La explicación completa de Brilla App: reservas, el portal de tus clientes, la app de tu equipo y los cobros — todo en un solo sistema.</p>
+          <div class="video-frame">
+            <video controls preload="metadata" playsinline poster="assets/demo-poster.png">
+              <source src="assets/demo-explicacion.mp4" type="video/mp4" />
+            </video>
+            <a class="video-fallback" href="https://app.brillaapp.com" target="_blank" rel="noopener">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" stroke="#ffb703" stroke-width="1.6"/><path d="M9.5 7.5l8 4.5-8 4.5z" fill="#ffb703"/></svg>
+              <span data-i18n="video-fallback">Ver la demo en vivo</span>
+            </a>
+          </div>
+          <p class="video-note" data-i18n="video-note">¿Sin tiempo para el video? Baja a la demo interactiva y explórala tú mismo, sin registro.</p>
+        </div>
+      </section>
+
+      <section class="block" id="funciones">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-num" data-i18n="sec-features-num">01 · FUNCIONES</p>
+            <h2 data-i18n="f-h2">Todo el negocio en una sola app. Nada de cuadernos, nada de mensajes perdidos.</h2>
+            <p data-i18n="f-sub">Cada función nació de un problema real en la calle: un trabajo olvidado, una hora no anotada, un cliente que no pagó. Esto es lo que Brilla resuelve.</p>
+          </div>
+          <div class="features">
+            <div class="feature">
+              <span class="n">1</span>
+              <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#144e96" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="f1t">Reservas y agenda</span></h3>
+              <p data-i18n="f1p">Cada cliente nuevo entra una sola vez: trabajo en la agenda, recordatorio al cliente y su propio portal. Las visitas recurrentes — semanales, quincenales o mensuales — se agendan solas con tu precio y tu descuento por frecuencia.</p>
+            </div>
+            <div class="feature">
+              <span class="n">2</span>
+              <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#144e96" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span data-i18n="f2t">Portal del cliente con pago con tarjeta</span></h3>
+              <p data-i18n="f2p">Tu cliente ve su próxima visita, agrega extras (horno, nevera, ventanas, lo que tú vendas), pide cambios, cancela según tu política y <strong>paga con tarjeta desde su portal</strong>. Tú recibes el pago sin perseguir a nadie por Zelle o por texto.</p>
+            </div>
+            <div class="feature">
+              <span class="n">3</span>
+              <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#144e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5l1 1 2-2M4 11l1 1 2-2M4 17l1 1 2-2"/></svg><span data-i18n="f3t">App del equipo: trabajos en orden y checklist</span></h3>
+              <p data-i18n="f3p">Al abrir la app, tu empleado ve el día listo: trabajos en orden, con dirección, servicio y notas de cada casa. Nada de buscar al cliente en un chat. Cada trabajo trae su checklist para que nada se quede sin hacer.</p>
+            </div>
+            <div class="feature">
+              <span class="n">4</span>
+              <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#144e96" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span data-i18n="f4t">Horas y pago sin calculadora</span></h3>
+              <p data-i18n="f4p">Entrada y salida con un botón, desde la casa del cliente. La semana corre de lunes a domingo y las horas extra después de 40 se calculan solas a tiempo y medio. El tiempo de manejo entre trabajos cuenta como tiempo pagado, como debe ser.</p>
+            </div>
+            <div class="feature">
+              <span class="n">5</span>
+              <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#144e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"/><path d="M9 7h6M9 11h6"/></svg><span data-i18n="f5t">Recibos listos para enviar</span></h3>
+              <p data-i18n="f5p">Cada cobro genera su recibo en inglés, listo para el cliente, con el servicio, los extras y el total. Sin redactar nada a mano después de cada trabajo.</p>
+            </div>
+            <div class="feature">
+              <span class="n">6</span>
+              <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#144e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg><span data-i18n="f6t">Tus precios, protegidos</span></h3>
+              <p data-i18n="f6p">Tú decides quién ve los precios. La persona que ayuda en los trabajos ve cliente, dirección, servicio y notas — pero <strong>ningún precio</strong>, ni siquiera dentro de las notas. Los ingresos semana por semana los ves tú y quien tú autorices.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TRADES ================= -->
+      <section class="block" id="oficios">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-num" data-i18n="sec-trades-num">02 · GIROS</p>
+            <h2 data-i18n="t-h2">Un sistema, todos los negocios de servicios</h2>
+            <p data-i18n="t-sub">La estructura es la misma en todo negocio que trabaja con citas, clientes y un equipo: reservar, llegar, hacer el trabajo, cobrar. Brilla se adapta a lo que tú vendes — incluidos los servicios a domicilio.</p>
+          </div>
+          <div class="trades-grid">
+            <figure class="photo-card" style="margin:0">
+              <img src="assets/jardin.webp" alt="Trabajador de lawn care cortando la grama de una casa suburbana al atardecer" />
+              <figcaption data-i18n="figcap">De la grama a la piscina y más allá: si tu negocio trabaja con citas, clientes y un equipo, Brilla lo ordena.</figcaption>
+            </figure>
+            <ul class="trade-list">
+              <li><strong data-i18n="tn1">Limpieza de casas</strong><span data-i18n="td1">Tarifas por tamaño de casa, planes recurrentes con descuento y extras por visita.</span></li>
+              <li><strong data-i18n="tn2">Lawn care</strong><span data-i18n="td2">Rutas por día, visitas recurrentes y cobro automático en cada ciclo.</span></li>
+              <li><strong data-i18n="tn3">Piscinas</strong><span data-i18n="td3">Ruta semanal con checklist de la visita y notas por propiedad.</span></li>
+              <li><strong data-i18n="tn4">Pressure washing</strong><span data-i18n="td4">Trabajos por proyecto con precio cerrado y pago en el portal.</span></li>
+              <li><strong data-i18n="tn5">Handyman</strong><span data-i18n="td5">Trabajos por hora o por proyecto, con checklist y materiales en las notas.</span></li>
+              <li><strong data-i18n="tn6">Plomería y HVAC</strong><span data-i18n="td6">Visitas de servicio y mantenimientos programados durante todo el año.</span></li>
+              <li><strong data-i18n="tn7">Pintura</strong><span data-i18n="td7">Proyectos con pagos por etapa, registrados trabajo a trabajo.</span></li>
+              <li><strong data-i18n="tn8">Pest control</strong><span data-i18n="td8">Rutas recurrentes mensuales con historial de cada propiedad.</span></li>
+              <li><strong data-i18n="tn9">Detailing y grooming móvil</strong><span data-i18n="td9">Citas en ruta o a domicilio, con agenda por cliente y cobro en el portal.</span></li>
+              <li><strong data-i18n="tn10">Mudanzas y junk removal</strong><span data-i18n="td10">Trabajos por proyecto con precio cerrado, equipo asignado y checklist de salida.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROOF ================= -->
+      <div class="proof-band">
+        <div class="proof-grid">
+          <img src="assets/limpieza.webp" alt="Profesional de limpieza uniformada limpiando la encimera de mármol de una cocina" />
+          <div class="proof-copy">
+            <p class="sec-num" data-i18n="sec-proof-num">03 · PRUEBA REAL</p>
+            <h2 data-i18n="p-h2">No es una idea. Ya trabaja todos los días.</h2>
+            <p data-i18n="p-p1">Brilla nació dentro de una compañía real de servicios de Orlando, Florida, porque las plataformas grandes eran caras y solo en inglés. Ahí se usa a diario: la agenda del día, el reloj de entrada y salida, el portal donde los clientes pagan con tarjeta y los recibos que salen solos.</p>
+            <p data-i18n="p-p2">Ahora ese mismo sistema está disponible para tu negocio, con tus precios, tus servicios y tu equipo.</p>
+            <div class="proof-stats">
+              <div><strong data-i18n="st1v">7 días</strong><span data-i18n="st1l">a la semana en operación real</span></div>
+              <div><strong data-i18n="st2v">2 idiomas</strong><span data-i18n="st2l">español e inglés en toda la app</span></div>
+              <div><strong data-i18n="st3v">1 precio</strong><span data-i18n="st3l">sin niveles ni sorpresas</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PRICING ================= -->
+      <section class="block" id="precio">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-num" data-i18n="sec-price-num">04 · PRECIO</p>
+            <h2 data-i18n="pr-h2">Un precio. Todo incluido. Sin letra pequeña.</h2>
+            <p data-i18n="pr-sub">Las plataformas grandes cobran por niveles y te dejan lo bueno para el plan caro. Brilla cobra una sola mensualidad con todo adentro.</p>
+          </div>
+          <div class="price-layout">
+            <div>
+              <div class="price-card">
+                <p class="p-name" data-i18n="pcard-name">Brilla App · Plan único</p>
+                <p class="p-amount">$24.99<small data-i18n="pcard-per"> /mes</small></p>
+                <ul>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="pl1">Reservas, agenda y visitas recurrentes</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="pl2">Portal del cliente con pago con tarjeta</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="pl3">App del equipo con trabajos en orden y checklists</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="pl4">Horas, horas extra y pago calculados solos</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="pl5">Recibos automáticos en inglés</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="pl6">Ingresos, inventario y gastos fijos</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="pl7">Español e inglés en toda la plataforma</span></li>
+                </ul>
+                <a class="btn btn-demo" href="https://app.brillaapp.com" target="_blank" rel="noopener" data-i18n="cta-demo">Ver la demo en vivo</a>
+                <p class="fine" data-i18n="pcard-fine">Sin contrato de permanencia · Mes a mes · Oferta de fundador para los primeros 10 negocios</p>
+              </div>
+              <div class="calc">
+                <h3 data-i18n="calc-h3">¿Cuánto te ahorrarías?</h3>
+                <label for="payRange"><span data-i18n="calc-label">Hoy pago por mi software:</span> <span class="paying" id="payNow">$129</span><span data-i18n="calc-per">/mes</span></label>
+                <input type="range" id="payRange" min="0" max="249" step="1" value="129" />
+                <div class="calc-out">
+                  <div><strong id="saveMonth">$104.01</strong><span data-i18n="calc-save-m">ahorro al mes con Brilla</span></div>
+                  <div><strong id="saveYear">$1,248.12</strong><span data-i18n="calc-save-y">ahorro al año</span></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="compare">
+                <table>
+                  <thead>
+                    <tr><th scope="col" data-i18n="th-compare">Comparación</th><th scope="col" class="brilla-col">Brilla App</th><th scope="col">Jobber</th><th scope="col">Housecall Pro</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="row-head" data-th="" data-i18n="rh1">Precio mensual</td>
+                      <td class="brilla-col price-cell" data-th="Brilla App">$24.99</td>
+                      <td data-th="Jobber" data-i18n="jc1"><span class="price-cell">$49 – $249</span> según el plan</td>
+                      <td data-th="Housecall Pro" data-i18n="hc1"><span class="price-cell">$59 – $149+</span> según el plan</td>
+                    </tr>
+                    <tr>
+                      <td class="row-head" data-th="" data-i18n="rh2">Español completo</td>
+                      <td class="brilla-col yes" data-th="Brilla App" data-i18n="bc2">Sí — app, portal y recibos</td>
+                      <td class="no" data-th="Jobber" data-i18n="jc2">No — solo inglés</td>
+                      <td class="no" data-th="Housecall Pro" data-i18n="hc2">No — solo inglés</td>
+                    </tr>
+                    <tr>
+                      <td class="row-head" data-th="" data-i18n="rh3">Portal del cliente con pago con tarjeta</td>
+                      <td class="brilla-col yes" data-th="Brilla App" data-i18n="bc3">Incluido</td>
+                      <td data-th="Jobber" data-i18n="jc3">En planes superiores</td>
+                      <td data-th="Housecall Pro" data-i18n="hc3">En planes superiores</td>
+                    </tr>
+                    <tr>
+                      <td class="row-head" data-th="" data-i18n="rh4">Trabajos en orden + checklist para el equipo</td>
+                      <td class="brilla-col yes" data-th="Brilla App" data-i18n="bc4">Incluido</td>
+                      <td data-th="Jobber" data-i18n="jc4">Parcial, según el plan</td>
+                      <td data-th="Housecall Pro" data-i18n="hc4">Parcial, según el plan</td>
+                    </tr>
+                    <tr>
+                      <td class="row-head" data-th="" data-i18n="rh5">Horas extra y pago calculados solos</td>
+                      <td class="brilla-col yes" data-th="Brilla App" data-i18n="bc5">Incluido</td>
+                      <td class="no" data-th="Jobber" data-i18n="jc5">Requiere otra herramienta</td>
+                      <td class="no" data-th="Housecall Pro" data-i18n="hc5">Requiere otra herramienta</td>
+                    </tr>
+                    <tr>
+                      <td class="row-head" data-th="" data-i18n="rh6">Precios ocultos para empleados</td>
+                      <td class="brilla-col yes" data-th="Brilla App" data-i18n="bc6">Incluido, por empleado</td>
+                      <td class="no" data-th="Jobber" data-i18n="jc6">No</td>
+                      <td class="no" data-th="Housecall Pro" data-i18n="hc6">No</td>
+                    </tr>
+                    <tr>
+                      <td class="row-head" data-th="" data-i18n="rh7">Inventario y gastos fijos</td>
+                      <td class="brilla-col yes" data-th="Brilla App" data-i18n="bc7">Incluido</td>
+                      <td class="no" data-th="Jobber" data-i18n="jc7">No</td>
+                      <td class="no" data-th="Housecall Pro" data-i18n="hc7">No</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="compare-note" data-i18n="compare-note">Precios de referencia de los planes públicos de cada plataforma, diciembre de 2026; el precio final de cada competidor varía según el plan y el tipo de facturación.</p>
+
+              <div class="steps" style="margin-top:44px">
+                <div class="step">
+                  <span class="s-n" data-i18n="spl1">PASO 1</span>
+                  <h3 data-i18n="stp1t">Demo de 15 minutos</h3>
+                  <p data-i18n="stp1p">Te enseñamos la app funcionando con un negocio como el tuyo y resolvemos tus preguntas, sin compromiso.</p>
+                </div>
+                <div class="step">
+                  <span class="s-n" data-i18n="spl2">PASO 2</span>
+                  <h3 data-i18n="stp2t">Configuramos tu negocio</h3>
+                  <p data-i18n="stp2p">Cargamos tus servicios, tus precios, tus clientes y tu equipo. Tú no peleas con ajustes.</p>
+                </div>
+                <div class="step">
+                  <span class="s-n" data-i18n="spl3">PASO 3</span>
+                  <h3 data-i18n="stp3t">A trabajar el mismo día</h3>
+                  <p data-i18n="stp3p">Tu equipo entra a su app y tus clientes reciben su portal. La agenda empieza a correr sola.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section class="block" id="preguntas">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-num" data-i18n="sec-faq-num">05 · PREGUNTAS</p>
+            <h2 data-i18n="faq-h2">Lo que todo dueño pregunta primero</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary data-i18n="q1">¿De verdad es bilingüe, o solo está traducida a medias?</summary>
+              <p data-i18n="a1">Completa: la app del equipo, el portal del cliente y los recibos funcionan en español y en inglés. Cada quien usa su idioma — tu equipo en español, tus clientes en inglés, sin fricción.</p>
+            </details>
+            <details>
+              <summary data-i18n="q2">¿Funciona para mi negocio si no es de servicios a domicilio?</summary>
+              <p data-i18n="a2">Sí. Brilla sirve para cualquier negocio de servicios que trabaje con citas, clientes y un equipo: reservas, trabajos en orden, checklist por visita, horas del equipo y cobro con tarjeta. Y también sirve para los servicios a domicilio — limpieza, lawn care, piscinas, pressure washing, handyman, plomería, HVAC, pintura y pest control, entre otros.</p>
+            </details>
+            <details>
+              <summary data-i18n="q3">¿Necesito instalar algo o comprar equipos?</summary>
+              <p data-i18n="a3">No. Brilla es una app web: funciona en el celular de tu equipo, iPhone o Android, sin instalaciones ni equipos especiales. Cada cliente accede a su portal con su propio enlace.</p>
+            </details>
+            <details>
+              <summary data-i18n="q4">¿Mis empleados verían cuánto cobro?</summary>
+              <p data-i18n="a4">Solo si tú quieres. Los precios se ocultan por empleado: quien ayuda en los trabajos ve direcciones, servicios y notas, pero ningún monto. Los ingresos y reportes quedan para ti y para quien autorices.</p>
+            </details>
+            <details>
+              <summary data-i18n="q5">¿Hay contrato o permanencia?</summary>
+              <p data-i18n="a5">No. Es mes a mes por $24.99 con todo incluido, y los primeros 10 negocios entran con la oferta de fundador. Si un mes no te sirve, no sigues.</p>
+            </details>
+            <details>
+              <summary data-i18n="q6">¿Cómo recibo el dinero de las tarjetas?</summary>
+              <p data-i18n="a6">Tus clientes pagan con tarjeta desde su portal y cada cobro genera su recibo automáticamente. En la demo te mostramos el flujo completo, del pago al recibo.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FINAL CTA ================= -->
+      <div class="final">
+        <div class="wrap">
+          <h2 data-i18n="fin-h2">Tu próximo trabajo ya podría estar agendado, cobrado y con checklist.</h2>
+          <p data-i18n="fin-p">Míralo con tus propios servicios y precios. Sin compromiso y en tu idioma.</p>
+          <div class="cta-row">
+            <a class="btn btn-demo" href="https://app.brillaapp.com" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"/></svg>
+              <span data-i18n="fin-btn">Ver la demo en vivo</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span data-i18n="foot-1"><strong>Brilla App</strong> · Sistema para negocios de servicios</span>
+        <span data-i18n="foot-2">Orlando, Florida · Español / English</span>
+        <span class="foot-contact"><a href="https://www.instagram.com/getbrillaapp" target="_blank" rel="noopener">Instagram&nbsp;@getbrillaapp</a> · <a href="mailto:hello@brillaapp.com">hello@brillaapp.com</a></span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var $ = function (s, c) { return (c || document).querySelector(s); };
+        var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+        /* ----- demo tabs ----- */
+        var tabBtns = $$('.app-tabs [data-panel]');
+        tabBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            tabBtns.forEach(function (b) { b.classList.toggle('on', b === btn); });
+            $$('.app-panel').forEach(function (p) {
+              p.hidden = p.getAttribute('data-panel-body') !== btn.getAttribute('data-panel');
+            });
+          });
+        });
+
+        /* ----- ES / EN inside the demo ----- */
+        var langBtns = $$('.lang-toggle [data-setlang]');
+        function setLang(lang) {
+          langBtns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-setlang') === lang); });
+          $$('#demo [data-' + lang + ']').forEach(function (el) {
+            el.textContent = el.getAttribute('data-' + lang);
+          });
+          document.querySelectorAll('#demo .addon-btn.added').forEach(function (b) {
+            b.textContent = lang === 'es' ? 'Agregado ✓' : 'Added ✓';
+          });
+          updateClockLabels(lang);
+        }
+        langBtns.forEach(function (b) {
+          b.addEventListener('click', function () { setLang(b.getAttribute('data-setlang')); });
+        });
+        function currentLang() {
+          var on = $('.lang-toggle [data-setlang].on');
+          return on ? on.getAttribute('data-setlang') : 'es';
+        }
+
+        /* ----- checklist ----- */
+        var checkBtns = $$('#checklist button');
+        function refreshChecklist() {
+          var done = checkBtns.filter(function (b) { return b.classList.contains('done'); }).length;
+          $('#checkCount').textContent = done + '/' + checkBtns.length;
+          $('#checkProgress').style.width = (done / checkBtns.length * 100) + '%';
+          checkBtns.forEach(function (b) {
+            b.querySelector('.box').textContent = b.classList.contains('done') ? '✓' : '';
+          });
+        }
+        checkBtns.forEach(function (b) {
+          b.addEventListener('click', function () { b.classList.toggle('done'); refreshChecklist(); });
+        });
+        refreshChecklist();
+
+        /* ----- clock in / out ----- */
+        var clockBtn = $('#clockBtn'), clockStatus = $('#clockStatus'), badge = $('[data-badge="job1"]');
+        var timer = null, startAt = null;
+        function fmt(sec) {
+          var m = Math.floor(sec / 60), s = sec % 60;
+          return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+        }
+        function updateClockLabels(lang) {
+          if (!clockBtn) return;
+          if (timer) {
+            clockBtn.textContent = lang === 'es' ? 'Marcar salida' : 'Clock out';
+          } else {
+            clockBtn.textContent = lang === 'es' ? 'Marcar entrada' : 'Clock in';
+          }
+        }
+        clockBtn.addEventListener('click', function () {
+          var lang = currentLang();
+          if (!timer) {
+            startAt = Date.now();
+            clockBtn.classList.add('out');
+            badge.textContent = lang === 'es' ? 'En curso' : 'In progress';
+            badge.className = 'badge doing';
+            timer = setInterval(function () {
+              var sec = Math.floor((Date.now() - startAt) / 1000);
+              clockStatus.textContent = (lang === 'es' ? 'En turno · ' : 'On the clock · ') + fmt(sec);
+            }, 500);
+            clockStatus.textContent = (lang === 'es' ? 'En turno · ' : 'On the clock · ') + '00:00';
+            updateClockLabels(lang);
+          } else {
+            clearInterval(timer); timer = null;
+            var sec = Math.floor((Date.now() - startAt) / 1000);
+            clockBtn.classList.remove('out');
+            badge.textContent = lang === 'es' ? 'Completado' : 'Done';
+            badge.className = 'badge doing';
+            clockStatus.textContent = (lang === 'es' ? 'Turno registrado · ' : 'Shift logged · ') + fmt(sec) +
+              (lang === 'es' ? ' — las horas ya están en la semana del equipo.' : ' — the hours are already in the crew\u2019s week.');
+            updateClockLabels(lang);
+          }
+        });
+
+        /* ----- portal add-ons ----- */
+        var base = 150, total = base;
+        $$('.addon-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var price = parseInt(btn.getAttribute('data-price'), 10);
+            var lang = currentLang();
+            if (btn.classList.contains('added')) {
+              btn.classList.remove('added'); total -= price;
+              btn.textContent = lang === 'es' ? 'Agregar' : 'Add';
+            } else {
+              btn.classList.add('added'); total += price;
+              btn.textContent = lang === 'es' ? 'Agregado ✓' : 'Added ✓';
+            }
+            $('#portalTotal').textContent = '$' + total;
+          });
+        });
+
+        /* ----- pay button toast ----- */
+        var toast = $('#demoToast');
+        function showToast(msg) {
+          toast.textContent = msg; toast.classList.add('show');
+          setTimeout(function () { toast.classList.remove('show'); }, 4200);
+        }
+        $('#payBtn').addEventListener('click', function () {
+          var lang = currentLang();
+          $('#payStatus').textContent = lang === 'es' ? 'Pago simulado en la demo' : 'Payment simulated in the demo';
+          showToast(lang === 'es'
+            ? 'Demo: en la app real, aquí tu cliente paga con tarjeta y el recibo sale solo.'
+            : 'Demo: in the real app, your client pays by card here and the receipt is sent automatically.');
+        });
+
+        /* ----- savings calculator ----- */
+        var range = $('#payRange');
+        function money(n) {
+          return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function refreshCalc() {
+          var pay = parseInt(range.value, 10);
+          $('#payNow').textContent = '$' + pay;
+          var save = Math.max(0, pay - 24.99);
+          $('#saveMonth').textContent = money(save);
+          $('#saveYear').textContent = money(save * 12);
+        }
+        range.addEventListener('input', refreshCalc);
+        refreshCalc();
+      })();
+    </script>
+    <script>
+      /* ===== Page-level ES / EN toggle: Spanish is the page default;
+         the dictionary below only carries the English strings. ===== */
+      (function () {
+        var EN = {
+          'nav-demo': 'See the demo', 'nav-video': 'Video',
+          'video-h2': 'Watch how it works, in minutes',
+          'video-p': 'The full Brilla App walkthrough: bookings, your client portal, your crew\u2019s app and payments \u2014 all in one system.',
+          'video-note': 'Short on time? Open the interactive demo below and explore it yourself \u2014 no sign-up needed.',
+          'video-fallback': 'Watch the live demo', 'nav-features': 'Features', 'nav-trades': 'Industries', 'nav-price': 'Pricing', 'nav-faq': 'FAQ',
+          'h1': 'Your service business, <span class="hl">in order</span> — from booking to payment.',
+          'lede': 'Brilla App is the complete system for service businesses: <strong>bookings, a client portal with card payments, an app for your crew with jobs in order, checklists, hours and pay</strong>. It works for any business that runs on appointments, clients and a crew — and yes, for home services too. In Spanish and English, because your crew and your clients don\u2019t always speak the same language.',
+          'cta-demo': 'See the live demo', 'cta-how': 'See how it works',
+          'tag-per': '/mo', 'tag-incl': 'EVERYTHING INCLUDED',
+          'proof-line': 'Not an idea on paper: <strong>it\u2019s already running every day in a real service company in Orlando, Florida</strong> — scheduling jobs, tracking hours and getting paid.',
+          'demo-note': 'Interactive demo: tap the tabs, the checklist, the clock-in button and the ES/EN switch. Sample data shown.',
+          'strip-lead': 'Made for:', 'chip-cleaning': 'House cleaning', 'chip-pools': 'Pools', 'chip-plumbing': 'Plumbing', 'chip-painting': 'Painting',
+          'sec-features-num': '01 · FEATURES', 'sec-trades-num': '02 · INDUSTRIES', 'sec-proof-num': '03 · REAL PROOF', 'sec-price-num': '04 · PRICING', 'sec-faq-num': '05 · FAQ',
+          'f-h2': 'Your whole business in one app. No notebooks, no lost messages.',
+          'f-sub': 'Every feature was born from a real problem in the field: a forgotten job, an unlogged hour, a client who never paid. This is what Brilla solves.',
+          'f1t': 'Bookings &amp; schedule',
+          'f1p': 'Every new client is entered once: the job lands on the schedule, the client gets a reminder and their own portal. Recurring visits — weekly, biweekly or monthly — schedule themselves with your price and your frequency discount.',
+          'f2t': 'Client portal with card payments',
+          'f2p': 'Your client sees their next visit, adds extras (oven, fridge, windows, whatever you sell), requests changes, cancels under your policy and <strong>pays by card right in their portal</strong>. You get paid without chasing anyone over Zelle or text.',
+          'f3t': 'Crew app: jobs in order, with checklists',
+          'f3p': 'When they open the app, your employee sees the day ready: jobs in order, with each home\u2019s address, service and notes. No digging through chats to find the client. Every job carries its checklist so nothing gets skipped.',
+          'f4t': 'Hours and pay, no calculator needed',
+          'f4p': 'Clock in and out with one tap, from the client\u2019s home. The week runs Monday to Sunday and overtime past 40 hours is calculated automatically at time-and-a-half. Drive time between jobs counts as paid time, as it should.',
+          'f5t': 'Receipts ready to send',
+          'f5p': 'Every payment generates its receipt in English, ready for the client, with the service, the extras and the total. Nothing to type up by hand after each job.',
+          'f6t': 'Your prices, protected',
+          'f6p': 'You decide who sees prices. Your helper sees the client, address, service and notes — but <strong>no prices at all</strong>, not even inside the notes. Week-by-week income is visible only to you and whoever you authorize.',
+          't-h2': 'One system, every kind of service business',
+          't-sub': 'The structure is the same in every business that runs on appointments, clients and a crew: book it, show up, do the work, get paid. Brilla adapts to what you sell — including home services.',
+          'figcap': 'From lawns to pools and beyond: if your business runs on appointments, clients and a crew, Brilla keeps it organized.',
+          'tn1': 'House cleaning', 'td1': 'Rates by home size, recurring plans with discounts and per-visit extras.',
+          'tn2': 'Lawn care', 'td2': 'Daily routes, recurring visits and automatic billing every cycle.',
+          'tn3': 'Pools', 'td3': 'A weekly route with a visit checklist and notes for each property.',
+          'tn4': 'Pressure washing', 'td4': 'Project jobs with a set price and payment in the portal.',
+          'tn5': 'Handyman', 'td5': 'Jobs by the hour or by project, with checklists and materials in the notes.',
+          'tn6': 'Plumbing &amp; HVAC', 'td6': 'Service visits and maintenance scheduled all year long.',
+          'tn7': 'Painting', 'td7': 'Projects with staged payments, tracked job by job.',
+          'tn8': 'Pest control', 'td8': 'Monthly recurring routes with a history for each property.',
+          'tn9': 'Mobile detailing &amp; pet grooming', 'td9': 'Appointments on route or at the client\u2019s door, with a per-client schedule and payment in the portal.',
+          'tn10': 'Moving &amp; junk removal', 'td10': 'Project jobs with a set price, an assigned crew and a wrap-up checklist.',
+          'p-h2': 'Not an idea. It\u2019s already working every day.',
+          'p-p1': 'Brilla was born inside a real service company in Orlando, Florida, because the big platforms were expensive and English-only. There it\u2019s used daily: the day\u2019s schedule, the clock in and out, the portal where clients pay by card, and receipts that send themselves.',
+          'p-p2': 'Now that same system is available for your business, with your prices, your services and your crew.',
+          'st1v': '7 days', 'st1l': 'a week in real operation',
+          'st2v': '2 languages', 'st2l': 'Spanish and English across the app',
+          'st3v': '1 price', 'st3l': 'no tiers, no surprises',
+          'pr-h2': 'One price. Everything included. No fine print.',
+          'pr-sub': 'The big platforms charge by tiers and save the good stuff for the expensive plan. Brilla charges a single monthly price with everything in.',
+          'pcard-name': 'Brilla App · One plan', 'pcard-per': ' /mo',
+          'pl1': 'Bookings, schedule &amp; recurring visits', 'pl2': 'Client portal with card payments',
+          'pl3': 'Crew app with jobs in order &amp; checklists', 'pl4': 'Hours, overtime &amp; pay calculated automatically',
+          'pl5': 'Automatic receipts in English', 'pl6': 'Income, inventory &amp; fixed costs',
+          'pl7': 'Spanish &amp; English across the whole platform',
+          'pcard-fine': 'No lock-in contract · Month to month · Founder offer for the first 10 businesses',
+          'calc-h3': 'How much would you save?', 'calc-label': 'I currently pay for my software:', 'calc-per': '/mo',
+          'calc-save-m': 'saved per month with Brilla', 'calc-save-y': 'saved per year',
+          'th-compare': 'Comparison',
+          'rh1': 'Monthly price', 'rh2': 'Full Spanish', 'rh3': 'Client portal with card payments',
+          'rh4': 'Jobs in order + crew checklist', 'rh5': 'Overtime &amp; pay calculated automatically',
+          'rh6': 'Prices hidden from employees', 'rh7': 'Inventory &amp; fixed costs',
+          'jc1': '<span class="price-cell">$49 – $249</span> depending on plan', 'hc1': '<span class="price-cell">$59 – $149+</span> depending on plan',
+          'bc2': 'Yes — app, portal &amp; receipts', 'jc2': 'No — English only', 'hc2': 'No — English only',
+          'jc3': 'On higher plans', 'hc3': 'On higher plans',
+          'jc4': 'Partial, depending on plan', 'hc4': 'Partial, depending on plan',
+          'jc5': 'Requires another tool', 'hc5': 'Requires another tool',
+          'bc3': 'Included', 'bc4': 'Included', 'bc5': 'Included', 'bc7': 'Included',
+          'bc6': 'Included, per employee', 'jc6': 'No', 'hc6': 'No', 'jc7': 'No', 'hc7': 'No',
+          'compare-note': 'Reference prices from each platform\u2019s public plans, December 2026; each competitor\u2019s final price varies by plan and billing type.',
+          'spl1': 'STEP 1', 'spl2': 'STEP 2', 'spl3': 'STEP 3',
+          'stp1t': '15-minute demo', 'stp1p': 'We show you the app running with a business like yours and answer your questions, no strings attached.',
+          'stp2t': 'We set up your business', 'stp2p': 'We load your services, your prices, your clients and your crew. You don\u2019t fight with settings.',
+          'stp3t': 'Working the same day', 'stp3p': 'Your crew opens their app and your clients get their portal. The schedule starts running on its own.',
+          'faq-h2': 'What every owner asks first',
+          'q1': 'Is it really bilingual, or just half-translated?',
+          'a1': 'Fully: the crew app, the client portal and the receipts work in Spanish and English. Everyone uses their own language — your crew in Spanish, your clients in English, with zero friction.',
+          'q2': 'Does it work for my business if it isn\u2019t a home-service business?',
+          'a2': 'Yes. Brilla works for any service business that runs on appointments, clients and a crew: bookings, jobs in order, a checklist per visit, crew hours and card payments. And it also works for home services — cleaning, lawn care, pools, pressure washing, handyman, plumbing, HVAC, painting and pest control, among others.',
+          'q3': 'Do I need to install anything or buy equipment?',
+          'a3': 'No. Brilla is a web app: it runs on your crew\u2019s phones, iPhone or Android, with no installs and no special equipment. Each client reaches their portal through their own link.',
+          'q4': 'Would my employees see what I charge?',
+          'a4': 'Only if you want them to. Prices are hidden per employee: your helper sees addresses, services and notes, but no amounts. Income and reports stay with you and whoever you authorize.',
+          'q5': 'Is there a contract or lock-in?',
+          'a5': 'No. It\u2019s month to month at $24.99 with everything included, and the first 10 businesses get the founder offer. If it doesn\u2019t work for you one month, you don\u2019t continue.',
+          'q6': 'How do I receive card payments?',
+          'a6': 'Your clients pay by card in their portal and every payment automatically generates its receipt. In the demo we walk you through the full flow, from payment to receipt.',
+          'fin-h2': 'Your next job could already be booked, paid and checklisted.',
+          'fin-p': 'See it with your own services and prices. No commitment, and in your language.',
+          'fin-btn': 'See the live demo',
+          'foot-1': '<strong>Brilla App</strong> · The system for service businesses',
+          'foot-2': 'Orlando, Florida · Spanish / English'
+        };
+        var DEMO_LINK = {
+          es: 'https://app.brillaapp.com',
+          en: 'https://app.brillaapp.com'
+        };
+        var els = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+        els.forEach(function (el) { el.setAttribute('data-es-html', el.innerHTML); });
+        var btns = Array.prototype.slice.call(document.querySelectorAll('[data-pagelang]'));
+        function setPageLang(lang) {
+          btns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-pagelang') === lang); });
+          document.documentElement.lang = lang;
+          els.forEach(function (el) {
+            var key = el.getAttribute('data-i18n');
+            el.innerHTML = lang === 'en' ? (EN[key] != null ? EN[key] : el.getAttribute('data-es-html')) : el.getAttribute('data-es-html');
+          });
+          Array.prototype.slice.call(document.querySelectorAll('a[href*="app.brillaapp.com"]')).forEach(function (a) { a.href = DEMO_LINK[lang]; });
+          var demoBtn = document.querySelector('.phone .lang-toggle [data-setlang="' + lang + '"]');
+          if (demoBtn && !demoBtn.classList.contains('on')) demoBtn.click();
+        }
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () { setPageLang(b.getAttribute('data-pagelang')); });
+        });
+      })();
+    </script>
+  <script>
+      /* Public site is English-first: activate the EN dictionary on load. */
+      (function () { var b = document.querySelector('[data-pagelang="en"]'); if (b) b.click(); })();
+    </script>
+  <script>
+      /* If the demo video file is not published yet, swap the player for the live-demo fallback. */
+      (function () {
+        var frame = document.querySelector('.video-frame');
+        var v = frame ? frame.querySelector('video') : null;
+        if (!v) return;
+        var s = v.querySelector('source');
+        function fb() { frame.classList.add('no-video'); }
+        if (s) s.addEventListener('error', fb);
+        v.addEventListener('error', fb);
+      })();
+    </script>
+  </body>
+</html>
