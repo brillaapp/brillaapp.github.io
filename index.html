@@ -20,7 +20,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Montserrat:wght@700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -387,6 +387,105 @@
       .final .cta-row { justify-content: center; }
       footer { padding: 26px 0 34px; color: var(--ink-2); font-size: .9rem; }
       footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+
+      /* ================= ROUND 2 · PREMIUM SCROLLYTELLING ================= */
+      :root { --font-disp: "Anton", "Archivo", sans-serif; --font-text: "Archivo", system-ui, sans-serif; }
+      body { font-family: var(--font-text); }
+      h1, h2, h3, .display { font-family: var(--font-text); letter-spacing: 0; }
+      .job h4, .portal-card h4, .stat-card h4, .inv-card h4, .app-head .biz strong { font-family: var(--font-text); font-weight: 800; }
+      .sec-num, .step .s-n, .demo-step .s-n, .fb-kicker { font-family: var(--font-text); font-weight: 800; letter-spacing: .16em; }
+      .sec-num { color: var(--amber); }
+      .demo-band .sec-num { color: var(--amber); }
+      .feature .n, .proof-stats div strong { font-family: var(--font-disp); font-weight: 400; }
+      .feature .n { font-size: 1.8rem; color: var(--amber); }
+      .trade-list strong { font-family: var(--font-text); font-weight: 700; }
+      .faq summary::after { font-family: var(--font-text); }
+
+      /* grano cinematográfico sutil sobre todo */
+      body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"); }
+
+      /* logo oficial en el menú */
+      .brandmark { display: flex; align-items: center; gap: 11px; text-decoration: none; flex: none; }
+      .brand-lockup { height: 34px; width: auto; display: block; }
+      .os-chip { font-family: var(--font-disp); color: var(--amber); border: 1.5px solid var(--amber); border-radius: 8px; padding: 4px 8px 2px; font-size: .95rem; line-height: 1; letter-spacing: .1em; }
+      @media (max-width: 520px) { .brand-lockup { height: 26px; } .os-chip { font-size: .8rem; padding: 3px 6px 1px; } }
+      @media (max-width: 560px) {
+        .topbar-in { gap: 8px; }
+        .brandmark { gap: 7px; }
+        .topnav a.nav-cta { padding: 9px 12px; font-size: .92rem; margin-left: 2px; }
+        .page-lang { margin-left: 0; }
+      }
+      @media (max-width: 430px) { .os-chip { display: none; } .brand-lockup { height: 25px; } .topnav a.nav-cta { font-size: .88rem; padding: 9px 10px; } }
+
+      /* hero R2 */
+      .hero-cine { padding: 96px 0 88px;
+        background:
+          radial-gradient(1000px 560px at 88% -10%, rgba(47,143,224,.34), transparent 60%),
+          radial-gradient(760px 460px at -12% 112%, rgba(255,183,3,.13), transparent 55%),
+          linear-gradient(180deg, #0a1f3a 0%, #060f1c 80%); }
+      .hero-giant { font-family: var(--font-disp); font-weight: 400; font-size: clamp(3.4rem, 8.6vw, 6.9rem); line-height: .99; letter-spacing: .004em; }
+      .hero-kicker { font-family: var(--font-text); font-weight: 800; }
+      .hero-video-frame { box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 90px rgba(47,143,224,.22); animation: heroFloat 7s ease-in-out infinite; }
+      @keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+      /* ---------- escena scrollytelling de la demo ---------- */
+      .story { position: relative; }
+      .story-stage { position: relative; padding: 84px 0 30px; }
+      .story-grid { display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: center; width: 100%; }
+      .story-h2 { font-size: clamp(1.9rem, 3.8vw, 2.7rem); font-weight: 800; }
+      .story-lede { color: var(--ink-2); font-size: 1.07rem; margin: 16px 0 0; max-width: 34em; }
+      .story-steps { margin-top: 28px; display: grid; }
+      .story-step { display: flex; gap: 18px; text-align: left; width: 100%; background: none; border: 0; border-left: 2px solid var(--line); padding: 15px 6px 15px 22px; cursor: pointer; font: inherit; color: inherit; opacity: .32; transition: opacity .45s ease, border-color .45s ease, background .45s ease; }
+      .story-step .ss-num { font-family: var(--font-disp); font-size: 1.9rem; line-height: 1; color: var(--brand-strong); transition: color .45s ease; flex: none; }
+      .story-step .ss-body { display: block; }
+      .story-step .ss-title { display: block; font-weight: 800; font-size: 1.18rem; }
+      .story-step .ss-text { display: block; color: var(--ink-2); margin-top: 5px; font-size: .99rem; max-width: 30em; }
+      .story-step.on { opacity: 1; border-left-color: var(--amber); background: linear-gradient(90deg, rgba(255,183,3,.08), transparent 65%); }
+      .story-step.on .ss-num { color: var(--amber); }
+      .story .phone { box-shadow: 0 34px 80px rgba(0,0,0,.55), 0 0 80px rgba(47,143,224,.18); }
+      @media (min-width: 921px) {
+        .story { height: 460vh; }
+        .story-stage { position: sticky; top: 0; min-height: 100vh; display: flex; align-items: center; padding: 90px 0 34px; overflow: hidden;
+          background:
+            radial-gradient(900px 520px at 112% -6%, rgba(47,143,224,.17), transparent 55%),
+            radial-gradient(720px 520px at -12% 108%, rgba(255,183,3,.08), transparent 55%); }
+      }
+      @media (max-width: 920px) {
+        .story-grid { grid-template-columns: 1fr; gap: 38px; }
+        .story .phone-col { order: 2; }
+        .story-step { opacity: 1; }
+        .story-step.on { background: none; }
+      }
+
+      /* marquesina */
+      .marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #081426; padding: 15px 0; }
+      .marquee-track { display: flex; width: max-content; animation: mq 32s linear infinite; }
+      .marquee-track span { font-family: var(--font-disp); text-transform: uppercase; letter-spacing: .14em; font-size: 1.02rem; color: var(--ink-2); white-space: nowrap; }
+      .marquee-track b { color: var(--amber); font-weight: 400; }
+      @keyframes mq { to { transform: translateX(-50%); } }
+
+      /* bandas de foto a todo ancho con parallax */
+      .photo-band { position: relative; height: min(68vh, 620px); min-height: 360px; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #081426; }
+      .photo-band img { position: absolute; left: 0; top: -14%; width: 100%; height: 128%; object-fit: cover; }
+      .photo-band-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,15,28,.45), rgba(6,15,28,.05) 42%, rgba(6,15,28,.68)); }
+      .photo-band-cap { position: absolute; left: 0; right: 0; bottom: 28px; margin: 0 auto; font-family: var(--font-disp); text-transform: uppercase; font-size: clamp(1.7rem, 4.6vw, 3.4rem); line-height: 1.05; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.5); }
+
+      /* banda gigante y cierre en Anton */
+      .giant-band { padding: 118px 0 102px; }
+      .giant-line { font-family: var(--font-disp); font-weight: 400; letter-spacing: .004em; }
+      .final-giant { font-family: var(--font-disp); font-weight: 400; font-size: clamp(2.6rem, 7vw, 5.2rem); letter-spacing: .004em; }
+      .work-card { transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease; }
+      .work-card:hover { transform: translateY(-6px); }
+
+      /* modo captura (verificación visual) */
+      .shot .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      @media (prefers-reduced-motion: reduce) {
+        .story { height: auto; }
+        .story-stage { position: relative; min-height: 0; }
+        .hero-video-frame { animation: none; }
+        .marquee-track { animation: none; }
+      }
     </style>
   </head>
   <body>
@@ -394,9 +493,9 @@
 
     <header class="topbar">
       <div class="wrap topbar-in">
-        <a class="wordmark" href="#top" aria-label="Noronix OS">
-          <span class="wm-name">NOR<img class="wm-symbol" src="assets/simbolo.png" alt="" />NIX</span>
-          <span class="wm-sub">OS</span>
+        <a class="brandmark" href="#top" aria-label="Noronix OS">
+          <img class="brand-lockup" src="assets/noronix-lockup-white.png" alt="NORONIX" />
+          <span class="os-chip">OS</span>
         </a>
         <nav class="topnav">
           <a href="#video" data-i18n="nav-video">Video</a>
@@ -434,7 +533,7 @@
           </div>
           <div class="hero-media reveal">
             <div class="hero-video-frame">
-              <video autoplay muted loop playsinline preload="metadata" poster="assets/promo-noronix-poster.jpg" aria-label="Video promocional de Noronix Group">
+              <video autoplay muted loop playsinline preload="auto" poster="assets/promo-noronix-poster2.jpg" aria-label="Video promocional de Noronix Group">
                 <source src="assets/promo-noronix.mp4" type="video/mp4" />
               </video>
               <span class="hero-video-chip" data-i18n="hero-chip">Noronix Group · Páginas web + sistema</span>
@@ -443,19 +542,33 @@
         </div>
       </div>
 
-      <!-- ================= INTERACTIVE DEMO ================= -->
-      <section class="demo-show" id="demo-sec">
-        <div class="wrap demo-show-grid">
-          <div class="demo-show-copy reveal">
-            <p class="sec-num" data-i18n="sec-demo-show-num">LA DEMO · TÓCALA TÚ MISMO</p>
-            <h2 data-i18n="ds-h2">No es una foto. Es el sistema, funcionando.</h2>
-            <p data-i18n="ds-p">Esto es Noronix OS por dentro — la misma pantalla que tu equipo abre cada mañana: la agenda en orden, el checklist del trabajo, el reloj de entrada y el portal donde tu cliente reserva y paga. Toca las pestañas y pruébalo. Los datos son de ejemplo.</p>
-            <ul class="ds-list">
-              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="ds1">Agenda del día y checklist en vivo</span></li>
-              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="ds2">Portal del cliente: extras, total y pago</span></li>
-              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="ds3">Ingresos, horas e inventario de un vistazo</span></li>
-            </ul>
-          </div>
+      <!-- ================= INTERACTIVE DEMO · SCROLLYTELLING ================= -->
+      <section class="story" id="demo-sec">
+        <div class="story-stage">
+          <div class="wrap story-grid">
+            <div class="story-copy">
+              <p class="sec-num" data-i18n="sec-demo-show-num">01 · LA DEMO · TÓCALA TÚ MISMO</p>
+              <h2 class="story-h2" data-i18n="ds-h2">No es una foto. Es el sistema, funcionando.</h2>
+              <p class="story-lede" data-i18n="ds-p">Esto es Noronix OS por dentro — la misma pantalla que tu equipo abre cada mañana. Sigue bajando: el sistema se mueve contigo, pantalla por pantalla. Y cuando quieras, tócalo tú mismo. Los datos son de ejemplo.</p>
+            <div class="story-steps">
+                <button type="button" class="story-step on" data-goto-step="0">
+                  <span class="ss-num">01</span>
+                  <span class="ss-body"><span class="ss-title" data-i18n="sc1t">La agenda, en orden.</span><span class="ss-text" data-i18n="sc1p">Cada trabajo con su hora, su dirección y sus notas. Tu equipo abre la app y sabe exactamente qué sigue — checklist en vivo y reloj de entrada en la misma pantalla.</span></span>
+                </button>
+                <button type="button" class="story-step" data-goto-step="1">
+                  <span class="ss-num">02</span>
+                  <span class="ss-body"><span class="ss-title" data-i18n="sc2t">Tu cliente se atiende solo.</span><span class="ss-text" data-i18n="sc2p">En su portal ve su próxima visita, agrega los extras que quiera y reserva en línea — sin llamadas perdidas ni mensajes regados por tres aplicaciones.</span></span>
+                </button>
+                <button type="button" class="story-step" data-goto-step="2">
+                  <span class="ss-num">03</span>
+                  <span class="ss-body"><span class="ss-title" data-i18n="sc3t">Cobras sin perseguir a nadie.</span><span class="ss-text" data-i18n="sc3p">El cliente paga con tarjeta desde su portal y tú cobras con tu propio Square, como siempre. El total se arma solo y el recibo sale solo.</span></span>
+                </button>
+                <button type="button" class="story-step" data-goto-step="3">
+                  <span class="ss-num">04</span>
+                  <span class="ss-body"><span class="ss-title" data-i18n="sc4t">El dinero, a la vista.</span><span class="ss-text" data-i18n="sc4p">Los ingresos de la semana, las horas del equipo y el inventario — de un vistazo, y solo para ti y quien tú autorices.</span></span>
+                </button>
+              </div>
+            </div>
 <div class="phone-col" id="demo">
             <div class="phone" role="region" aria-label="Demo interactiva de Noronix OS">
               <div class="phone-screen">
@@ -589,6 +702,7 @@
               </div>
             </div>
             <p class="demo-note" data-i18n="demo-note">Demo interactiva: toca las pestañas, el checklist, el botón de entrada y el interruptor ES/EN. Los datos son de ejemplo.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -599,6 +713,19 @@
           <p class="giant-line" data-i18n="g1a">Entras con caos.</p>
           <p class="giant-line dim" data-i18n="g1b">Sales con <span class="hl">sistema.</span></p>
         </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Reservas <b>✦</b> Bookings <b>✦</b> Agenda <b>✦</b> Schedule <b>✦</b> Portal del cliente <b>✦</b> Client portal <b>✦</b> Cobros <b>✦</b> Payments <b>✦</b> Checklists <b>✦</b> Horas <b>✦</b> Hours <b>✦</b> Recibos <b>✦</b> Receipts <b>✦</b>&nbsp;</span>
+          <span>Reservas <b>✦</b> Bookings <b>✦</b> Agenda <b>✦</b> Schedule <b>✦</b> Portal del cliente <b>✦</b> Client portal <b>✦</b> Cobros <b>✦</b> Payments <b>✦</b> Checklists <b>✦</b> Horas <b>✦</b> Hours <b>✦</b> Recibos <b>✦</b> Receipts <b>✦</b>&nbsp;</span>
+        </div>
+      </div>
+
+      <div class="photo-band">
+        <img class="px-img" src="assets/limpieza.webp" alt="" decoding="async" />
+        <div class="photo-band-shade"></div>
+        <p class="photo-band-cap wrap" data-i18n="pb1">El sistema trabaja donde tú trabajas.</p>
       </div>
 
       <!-- ================= WEBSITES ================= -->
@@ -641,7 +768,7 @@
             </div>
             <div>
               <div class="web-video">
-                <video muted loop playsinline preload="none" poster="assets/promo-noronix-poster.jpg" aria-label="Video promocional de Noronix Group">
+                <video muted loop playsinline preload="none" poster="assets/promo-noronix-poster2.jpg" aria-label="Video promocional de Noronix Group">
                   <source src="assets/promo-noronix.mp4" type="video/mp4" />
                 </video>
               </div>
@@ -691,7 +818,7 @@
       <section class="block" id="funciones">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-num" data-i18n="sec-features-num">01 · FUNCIONES</p>
+            <p class="sec-num" data-i18n="sec-features-num">02 · FUNCIONES</p>
             <h2 data-i18n="f-h2">Todo el negocio en una sola app. Nada de cuadernos, nada de mensajes perdidos.</h2>
             <p data-i18n="f-sub">Cada función nació de un problema real en la calle: un trabajo olvidado, una hora no anotada, un cliente que no pagó. Esto es lo que Noronix OS resuelve.</p>
           </div>
@@ -739,7 +866,7 @@
       <section class="block" id="oficios">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-num" data-i18n="sec-trades-num">02 · GIROS</p>
+            <p class="sec-num" data-i18n="sec-trades-num">03 · GIROS</p>
             <h2 data-i18n="t-h2">Un sistema, todos los negocios de servicios</h2>
             <p data-i18n="t-sub">La estructura es la misma en todo negocio que trabaja con citas y clientes — con equipo o por tu cuenta: reservar, llegar, hacer el trabajo, cobrar. Noronix OS se adapta a lo que tú vendes — incluidos los servicios a domicilio.</p>
           </div>
@@ -769,7 +896,7 @@
         <div class="proof-grid">
           <img src="assets/limpieza.webp" alt="Profesional de limpieza uniformada limpiando la encimera de mármol de una cocina" decoding="async" />
           <div class="proof-copy">
-            <p class="sec-num" data-i18n="sec-proof-num">03 · PRUEBA REAL</p>
+            <p class="sec-num" data-i18n="sec-proof-num">04 · PRUEBA REAL</p>
             <h2 data-i18n="p-h2">No es una idea. Ya trabaja todos los días.</h2>
             <p data-i18n="p-p1">Noronix OS nació dentro de una compañía real de servicios de Orlando, Florida, porque las plataformas grandes eran caras y solo en inglés. Ahí se usa a diario: la agenda del día, el reloj de entrada y salida, el portal donde los clientes reservan en línea y los recibos que salen solos. Los cobros van por su propio Square, como siempre — Noronix OS nunca toca ese dinero.</p>
             <p data-i18n="p-p2">Ahora ese mismo sistema está disponible para tu negocio, con tus precios, tus servicios y tu equipo — o contigo solo, si trabajas por tu cuenta.</p>
@@ -817,7 +944,7 @@
       <section class="block" id="incluido">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-num" data-i18n="sec-incl-num">04 · TODO INCLUIDO</p>
+            <p class="sec-num" data-i18n="sec-incl-num">05 · TODO INCLUIDO</p>
             <h2 data-i18n="inc-h2">Todo incluido. Sin niveles. Sin letra pequeña.</h2>
             <p data-i18n="inc-sub">Noronix OS no esconde lo bueno en un plan más caro: todo viene incluido desde el primer día. ¿El precio? Se habla claro y en persona, según lo que tu negocio necesita — escríbenos y te lo decimos sin vuelta.</p>
           </div>
@@ -867,7 +994,7 @@
       <section class="block" id="demo-vivo" style="padding-top:0">
         <div class="wrap">
           <div class="demo-band">
-            <p class="sec-num" data-i18n="sec-demo-num">05 · DEMO EN VIVO</p>
+            <p class="sec-num" data-i18n="sec-demo-num">06 · DEMO EN VIVO</p>
             <h2 data-i18n="dm-h2">No te lo contamos: entra y úsalo tú mismo</h2>
             <p class="dm-sub" data-i18n="dm-sub">La app real está abierta en vivo con una compañía de ejemplo, <strong>Demo · Sunshine Pool Care</strong>, cargada con trabajos, clientes y un equipo ficticios. Entra como dueño, como empleado o como cliente — y mira exactamente lo que vería tu negocio.</p>
             <div class="demo-steps">
@@ -903,7 +1030,7 @@
       <section class="block" id="preguntas">
         <div class="wrap">
           <div class="sec-head">
-            <p class="sec-num" data-i18n="sec-faq-num">06 · PREGUNTAS</p>
+            <p class="sec-num" data-i18n="sec-faq-num">07 · PREGUNTAS</p>
             <h2 data-i18n="faq-h2">Lo que todo dueño pregunta primero</h2>
           </div>
           <div class="faq">
@@ -946,6 +1073,12 @@
           </div>
         </div>
       </section>
+
+      <div class="photo-band">
+        <img class="px-img" src="assets/jardin.webp" alt="" decoding="async" />
+        <div class="photo-band-shade"></div>
+        <p class="photo-band-cap wrap" data-i18n="pb2">De la grama a la piscina. Un solo sistema.</p>
+      </div>
 
       <!-- ================= FINAL CTA ================= -->
       <div class="final">
@@ -1126,12 +1259,12 @@
           'hero-sub': 'Bookings, quotes and your client portal; your crew\u2019s app \u2014 <strong>or your whole day, if you work solo</strong> \u2014 with jobs in order, checklists, hours and payments. No notebooks. No lost messages. In Spanish and English.',
           'hero-email': 'Email us',
           'hero-chip': 'Noronix Group · Websites + system',
-          'sec-demo-show-num': 'THE DEMO · TRY IT YOURSELF',
+          'sec-demo-show-num': '01 · THE DEMO · TRY IT YOURSELF',
           'ds-h2': 'Not a picture. This is the system, running.',
-          'ds-p': 'This is Noronix OS from the inside \u2014 the same screen your crew opens every morning: the day\u2019s schedule in order, the job checklist, the clock-in button and the portal where your client books and pays. Tap the tabs and try it. The data is sample data.',
+          'ds-p': 'This is Noronix OS from the inside \u2014 the same screen your crew opens every morning. Keep scrolling: the system moves with you, screen by screen. And whenever you want, tap it and try it yourself. The data is sample data.',
           'ds1': 'Live daily schedule &amp; checklist', 'ds2': 'Client portal: extras, total &amp; payment', 'ds3': 'Income, hours &amp; inventory at a glance',
           'g1a': 'You walk in with chaos.', 'g1b': 'You walk out with a <span class="hl">system.</span>',
-          'sec-incl-num': '04 · EVERYTHING INCLUDED',
+          'sec-incl-num': '05 · EVERYTHING INCLUDED',
           'inc-h2': 'Everything included. No tiers. No fine print.',
           'inc-sub': 'Noronix OS doesn\u2019t hide the good stuff in a pricier plan: everything is included from day one. The price? We talk it straight, one on one, based on what your business needs \u2014 message us and we\u2019ll tell you plainly.',
           'pc1tag': 'System in operation · Orlando, Florida',
@@ -1166,7 +1299,7 @@
           'w-ctap': 'Want your website connected to your system? Tell us about your business and we\u2019ll prepare your quote: every website is quoted around what your business needs \u2014 no padded packages.',
           'w-btn1': 'Request my quote',
           'w-vidcap': 'Noronix Group: websites and the system that runs your business, all in one place.',
-          'sec-features-num': '01 · FEATURES', 'sec-trades-num': '02 · INDUSTRIES', 'sec-proof-num': '03 · REAL PROOF', 'sec-demo-num': '05 · LIVE DEMO', 'sec-faq-num': '06 · FAQ',
+          'sec-features-num': '02 · FEATURES', 'sec-trades-num': '03 · INDUSTRIES', 'sec-proof-num': '04 · REAL PROOF', 'sec-demo-num': '06 · LIVE DEMO', 'sec-faq-num': '07 · FAQ',
           'f-h2': 'Your whole business in one app. No notebooks, no lost messages.',
           'f-sub': 'Every feature was born from a real problem in the field: a forgotten job, an unlogged hour, a client who never paid. This is what Noronix OS solves.',
           'f1t': 'Bookings &amp; schedule',
@@ -1265,6 +1398,16 @@
           'fin-p': 'See it with your own services and prices. No commitment, and in your language.',
           'fin-btn': 'See the live demo',
           'foot-1': '<strong>Noronix OS</strong> · The operating system for your business',
+          'sc1t': 'The day, in order.',
+          'sc1p': 'Every job with its time, address and notes. Your crew opens the app and knows exactly what comes next — live checklist and clock-in on the same screen.',
+          'sc2t': 'Your client helps themselves.',
+          'sc2p': 'In their portal they see their next visit, add the extras they want and book online — no missed calls, no messages scattered across three apps.',
+          'sc3t': 'Get paid without chasing anyone.',
+          'sc3p': 'The client pays by card right in their portal, and you get paid through your own Square, like always. The total builds itself and the receipt sends itself.',
+          'sc4t': 'The money, in plain sight.',
+          'sc4p': 'The week\u2019s income, crew hours and inventory — at a glance, and visible only to you and whoever you authorize.',
+          'pb1': 'The system works where you work.',
+          'pb2': 'From lawns to pools. One system.',
           'foot-2': 'Orlando, Florida · Spanish / English'
         };
         var DEMO_LINK = {
@@ -1329,6 +1472,108 @@
         }
         document.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
+      })();
+    </script>
+
+    <script>
+      /* ===== ROUND 2: escena scrollytelling de la demo, parallax, modo captura ===== */
+      (function () {
+        var story = document.querySelector('.story');
+        var steps = Array.prototype.slice.call(document.querySelectorAll('.story-step'));
+        var tabBtns = {};
+        document.querySelectorAll('.app-tabs [data-panel]').forEach(function (b) { tabBtns[b.getAttribute('data-panel')] = b; });
+        var appBody = document.querySelector('#demo .app-body');
+        var payBtn = document.getElementById('payBtn');
+        var plan = [
+          { panel: 'agenda', to: 'top' },
+          { panel: 'portal', to: 'top' },
+          { panel: 'portal', to: 'pay' },
+          { panel: 'ingresos', to: 'top' }
+        ];
+        var current = -1;
+        function activate(i) {
+          if (i === current || !plan[i]) return;
+          current = i;
+          steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+          var p = plan[i];
+          var btn = tabBtns[p.panel];
+          if (btn && !btn.classList.contains('on')) btn.click();
+          if (appBody) {
+            if (p.to === 'pay' && payBtn) {
+              var y = payBtn.getBoundingClientRect().top - appBody.getBoundingClientRect().top + appBody.scrollTop - 170;
+              appBody.scrollTop = Math.max(0, y);
+            } else {
+              appBody.scrollTop = 0;
+            }
+          }
+        }
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var wide = window.matchMedia('(min-width: 921px)');
+        var pxImgs = Array.prototype.slice.call(document.querySelectorAll('.photo-band img'));
+        var ticking = false;
+        function draw() {
+          ticking = false;
+          if (story && wide.matches && !reduced) {
+            var r = story.getBoundingClientRect();
+            var total = r.height - window.innerHeight;
+            if (total > 0) {
+              var p = Math.min(1, Math.max(0, -r.top / total));
+              activate(Math.min(3, Math.floor(p * 4)));
+            }
+          }
+          if (!reduced) {
+            pxImgs.forEach(function (img) {
+              var band = img.parentElement;
+              var br = band.getBoundingClientRect();
+              if (br.bottom < -80 || br.top > window.innerHeight + 80) return;
+              var prog = (br.top + br.height / 2 - window.innerHeight / 2) / window.innerHeight;
+              img.style.transform = 'translateY(' + (prog * -30) + 'px)';
+            });
+          }
+        }
+        function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
+        document.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        draw();
+
+        steps.forEach(function (s, i) {
+          s.addEventListener('click', function () {
+            if (story && wide.matches && !reduced) {
+              var top = window.scrollY + story.getBoundingClientRect().top;
+              var total = story.offsetHeight - window.innerHeight;
+              window.scrollTo({ top: top + (i + 0.5) / 4 * total, behavior: 'smooth' });
+            } else {
+              activate(i);
+              var d = document.getElementById('demo');
+              if (d && !wide.matches) d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          });
+        });
+
+        /* Modo captura: ?shot=hero|story0..3|band|web|proof|final — fija la escena para verificación visual. */
+        var q = new URLSearchParams(location.search);
+        if (q.has('shot')) {
+          document.documentElement.classList.add('shot');
+          document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+          var mode = q.get('shot');
+          setTimeout(function () {
+            document.documentElement.style.scrollBehavior = 'auto';
+            function jump(el) { if (el) window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top); }
+            if (mode.indexOf('story') === 0 && story) {
+              var n = parseInt(mode.slice(5), 10) || 0;
+              activate(n);
+              if (wide.matches && !reduced) {
+                var top = window.scrollY + story.getBoundingClientRect().top;
+                var total = story.offsetHeight - window.innerHeight;
+                window.scrollTo(0, top + (n + 0.5) / 4 * total);
+              } else { jump(story); }
+            } else if (mode === 'band') { jump(document.querySelector('.giant-band')); }
+            else if (mode === 'web') { jump(document.getElementById('paginas-web')); }
+            else if (mode === 'proof') { jump(document.getElementById('prueba')); }
+            else if (mode === 'final') { jump(document.querySelector('.final')); }
+            draw();
+          }, 400);
+        }
       })();
     </script>
   </body>
