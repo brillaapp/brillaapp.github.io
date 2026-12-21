@@ -478,6 +478,21 @@
       .work-card { transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease; }
       .work-card:hover { transform: translateY(-6px); }
 
+      /* ---------- R3: escenas de video cinematográfico ---------- */
+      .scene-bg { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; background-color: #060f1c; background-size: cover; background-position: center; }
+      .scene-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .scene-bg .scene-shade { position: absolute; inset: 0; }
+      .hero-cine .scene-shade { background: linear-gradient(180deg, rgba(6,15,28,.74), rgba(6,15,28,.58) 45%, rgba(6,15,28,.90)); }
+      .hero-cine .wrap { position: relative; z-index: 1; }
+      .giant-band { position: relative; overflow: hidden; }
+      .giant-band .scene-shade { background: linear-gradient(180deg, rgba(6,15,28,.78), rgba(6,15,28,.52) 50%, rgba(6,15,28,.82)); }
+      .giant-band .wrap { position: relative; z-index: 1; }
+      .photo-band video.px-vid { position: absolute; left: 0; top: -14%; width: 100%; height: 128%; object-fit: cover; display: block; }
+      .photo-band.vid-on .r3-fallback { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .scene-bg video, .photo-band video.px-vid { display: none; }
+      }
+
       /* modo captura (verificación visual) */
       .shot .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
       @media (prefers-reduced-motion: reduce) {
@@ -514,6 +529,10 @@
     <main id="top">
       <!-- ================= HERO ================= -->
       <div class="hero-cine">
+        <div class="scene-bg" aria-hidden="true" style="background-image:url('assets/scene-hero-poster.jpg')">
+          <video class="bgvid" muted loop playsinline autoplay preload="metadata" poster="assets/scene-hero-poster.jpg" data-vd="assets/scene-hero.mp4" data-vm="assets/scene-hero-m.mp4"></video>
+          <div class="scene-shade"></div>
+        </div>
         <div class="wrap hero-cine-grid">
           <div class="reveal">
             <p class="hero-kicker" data-i18n="hero-kicker">NORONIX OS · EL SISTEMA OPERATIVO DE TU NEGOCIO</p>
@@ -709,6 +728,10 @@
 
       <!-- ================= GIANT STATEMENT ================= -->
       <div class="giant-band reveal">
+        <div class="scene-bg" aria-hidden="true" style="background-image:url('assets/scene-embers-poster.jpg')">
+          <video class="bgvid" muted loop playsinline preload="metadata" poster="assets/scene-embers-poster.jpg" data-vd="assets/scene-embers.mp4" data-vm="assets/scene-embers-m.mp4"></video>
+          <div class="scene-shade"></div>
+        </div>
         <div class="wrap">
           <p class="giant-line" data-i18n="g1a">Entras con caos.</p>
           <p class="giant-line dim" data-i18n="g1b">Sales con <span class="hl">sistema.</span></p>
@@ -723,9 +746,10 @@
       </div>
 
       <div class="photo-band">
-        <img class="px-img" src="assets/limpieza.webp" alt="" decoding="async" />
+        <img class="px-img r3-fallback" src="assets/scene-work-poster.jpg" alt="" decoding="async" />
+        <video class="px-vid bgvid" muted loop playsinline preload="metadata" poster="assets/scene-work-poster.jpg" data-vd="assets/scene-work.mp4" data-vm="assets/scene-work-m.mp4" aria-hidden="true"></video>
         <div class="photo-band-shade"></div>
-        <p class="photo-band-cap wrap" data-i18n="pb1">El sistema trabaja donde tú trabajas.</p>
+        <p class="photo-band-cap wrap" data-i18n="pb1">El trabajo real.</p>
       </div>
 
       <!-- ================= WEBSITES ================= -->
@@ -1406,7 +1430,7 @@
           'sc3p': 'The client pays by card right in their portal, and you get paid through your own Square, like always. The total builds itself and the receipt sends itself.',
           'sc4t': 'The money, in plain sight.',
           'sc4p': 'The week\u2019s income, crew hours and inventory — at a glance, and visible only to you and whoever you authorize.',
-          'pb1': 'The system works where you work.',
+          'pb1': 'The real work.',
           'pb2': 'From lawns to pools. One system.',
           'foot-2': 'Orlando, Florida · Spanish / English'
         };
@@ -1509,7 +1533,7 @@
         }
         var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var wide = window.matchMedia('(min-width: 921px)');
-        var pxImgs = Array.prototype.slice.call(document.querySelectorAll('.photo-band img'));
+        var pxImgs = Array.prototype.slice.call(document.querySelectorAll('.photo-band img, .photo-band video.px-vid'));
         var ticking = false;
         function draw() {
           ticking = false;
@@ -1549,6 +1573,42 @@
             }
           });
         });
+
+        /* R3: carga de escenas de video — fuente según ancho, lazy por proximidad,
+           sin cargar nada si el visitante pide menos movimiento o ahorrar datos. */
+        (function () {
+          var vids = Array.prototype.slice.call(document.querySelectorAll('video.bgvid'));
+          if (!vids.length) return;
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var saveData = !!(navigator.connection && navigator.connection.saveData);
+          if (reduce || saveData) return;
+          var mobile = window.matchMedia('(max-width: 640px)').matches;
+          function load(v) {
+            if (v.getAttribute('data-done')) return;
+            v.setAttribute('data-done', '1');
+            var s = document.createElement('source');
+            s.src = mobile ? v.getAttribute('data-vm') : v.getAttribute('data-vd');
+            s.type = 'video/mp4';
+            v.appendChild(s);
+            v.load();
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+            v.addEventListener('canplay', function () {
+              var b = v.parentElement;
+              while (b && !(b.classList && b.classList.contains('photo-band'))) b = b.parentElement;
+              if (b) b.classList.add('vid-on');
+            });
+          }
+          vids.forEach(function (v) {
+            if (v.hasAttribute('autoplay')) { load(v); return; }
+            if ('IntersectionObserver' in window) {
+              var io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) { if (e.isIntersecting) { load(v); io.disconnect(); } });
+              }, { rootMargin: '700px 0px' });
+              io.observe(v);
+            } else { load(v); }
+          });
+        })();
 
         /* Modo captura: ?shot=hero|story0..3|band|web|proof|final — fija la escena para verificación visual. */
         var q = new URLSearchParams(location.search);
