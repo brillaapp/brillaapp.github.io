@@ -4,23 +4,23 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" type="image/png" href="assets/logo-navy.png" />
-    <title>Brilla App — The system for service businesses</title>
-    <meta name="description" content="The complete system for any service business — bookings, a client portal for online booking, an app for your crew (or for you, if you work solo), hours and pay. In English and Spanish. $24.99/mo, everything included." />
+    <link rel="icon" type="image/png" href="assets/simbolo.png" />
+    <title>Noronix OS — The operating system for your business</title>
+    <meta name="description" content="Noronix OS — the operating system for your business. Bookings, quotes, a client portal for online booking, an app for your crew (or for you, if you work solo), hours and pay. In English and Spanish. $24.99/mo, everything included." />
     <meta name="theme-color" content="#0a1c30" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Brilla App" />
-    <meta property="og:title" content="Brilla App — The system for service businesses" />
+    <meta property="og:site_name" content="Noronix OS" />
+    <meta property="og:title" content="Noronix OS — The operating system for your business" />
     <meta property="og:description" content="Bookings, a client portal for online booking, an app for your crew — or for you, working solo — hours and pay. Bilingual English / Spanish. $24.99/mo, everything included." />
     <meta property="og:url" content="https://brillaapp.com/" />
-    <meta property="og:image" content="https://brillaapp.com/assets/logo-navy.png" />
+    <meta property="og:image" content="https://brillaapp.com/assets/noronix-lockup.png" />
     <meta name="twitter:card" content="summary" />
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Brilla App","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://brillaapp.com/","description":"The complete system for service businesses: bookings, a client portal for online booking, a crew app with checklists, hours and pay — for crews and solo operators alike. Bilingual English and Spanish.","offers":{"@type":"Offer","price":"24.99","priceCurrency":"USD","description":"One plan, everything included, month to month."}}
+      {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Noronix OS","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://brillaapp.com/","description":"The operating system for your business: bookings, a client portal for online booking, a crew app with checklists, hours and pay — for crews and solo operators alike. Bilingual English and Spanish.","offers":{"@type":"Offer","price":"24.99","priceCurrency":"USD","description":"One plan, everything included, month to month."}}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Montserrat:wght@700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -88,9 +88,10 @@
         border-bottom: 1px solid var(--line);
       }
       .topbar-in { display: flex; align-items: center; gap: 18px; min-height: 62px; }
-      .wordmark { display: flex; align-items: center; gap: 9px; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--ink); text-decoration: none; white-space: nowrap; flex: none; }
-      .wordmark svg { flex: none; }
-      .wordmark .app-word { color: var(--brand-strong); }
+      .wordmark { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-family: "Montserrat", "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.22rem; line-height: 1; color: var(--ink); text-decoration: none; white-space: nowrap; flex: none; }
+      .wm-name { display: inline-flex; align-items: center; letter-spacing: .1em; }
+      .wm-symbol { height: 1.22em; width: auto; display: block; border-radius: 24%; margin: 0 .015em; }
+      .wm-sub { font-size: .52em; font-weight: 700; letter-spacing: .62em; color: var(--brand-strong); padding-left: .14em; }
       .topnav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
       .topnav a { color: var(--ink-2); text-decoration: none; font-weight: 500; padding: 10px 12px; border-radius: 10px; display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; }
       .topnav a:hover { color: var(--ink); background: var(--surface-2); }
@@ -100,8 +101,7 @@
       @media (max-width: 720px) { .topnav a:not(.nav-cta) { display: none; } }
       @media (max-width: 520px) {
         .topbar-in { gap: 10px; }
-        .wordmark { font-size: 1.08rem; gap: 6px; }
-        .wordmark svg { width: 20px; height: 20px; }
+        .wordmark { font-size: 1.02rem; gap: 1px; }
         .topnav a.nav-cta { padding: 9px 13px; margin-left: 4px; }
         .page-lang { margin-left: 2px; }
         .page-lang button { padding: 5px 9px; }
@@ -380,9 +380,9 @@
 
     <header class="topbar">
       <div class="wrap topbar-in">
-        <a class="wordmark" href="#top" aria-label="Brilla App">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z" fill="#144e96"/><path d="M19 15l.8 2.7L22.5 18.5l-2.7.8L19 22l-.8-2.7-2.7-.8 2.7-.8L19 15z" fill="#ffb703"/></svg>
-          Brilla&nbsp;<span class="app-word">App</span>
+        <a class="wordmark" href="#top" aria-label="Noronix OS">
+          <span class="wm-name">NOR<img class="wm-symbol" src="assets/simbolo.png" alt="" />NIX</span>
+          <span class="wm-sub">OS</span>
         </a>
         <nav class="topnav">
           <a href="#video" data-i18n="nav-video">Video</a>
@@ -403,7 +403,7 @@
         <div class="wrap hero-grid">
           <div>
             <h1 data-i18n="h1">Tu negocio de servicios, <span class="hl">en orden</span> — de la reserva al cobro.</h1>
-            <p class="lede" data-i18n="lede">Brilla App es el sistema completo para negocios de servicios: <strong>reservas, portal del cliente para reservar en línea, app para tu equipo — o para ti, si trabajas solo — con los trabajos en orden, checklists, horas y pago</strong>. Sirve para cualquier negocio que trabaje con citas y clientes, tengas equipo o trabajes por tu cuenta — y también para servicios a domicilio. Tus clientes reservan en línea — y tú cobras con tu propio Square, como siempre: Brilla nunca toca tu dinero. En español y en inglés, porque tu equipo y tus clientes no siempre hablan el mismo idioma.</p>
+            <p class="lede" data-i18n="lede">Noronix OS es el sistema operativo de tu negocio: <strong>reservas, portal del cliente para reservar en línea, app para tu equipo — o para ti, si trabajas solo — con los trabajos en orden, checklists, horas y pago</strong>. Sirve para cualquier negocio que trabaje con citas y clientes, tengas equipo o trabajes por tu cuenta — y también para servicios a domicilio. Tus clientes reservan en línea — y tú cobras con tu propio Square, como siempre: Noronix OS nunca toca tu dinero. En español y en inglés, porque tu equipo y tus clientes no siempre hablan el mismo idioma.</p>
             <div class="cta-row">
               <a class="btn btn-demo" href="https://app.brillaapp.com" target="_blank" rel="noopener">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"/></svg>
@@ -422,12 +422,12 @@
 
           <!-- ========= INTERACTIVE DEMO PHONE ========= -->
           <div class="phone-col" id="demo">
-            <div class="phone" role="region" aria-label="Demo interactiva de Brilla App">
+            <div class="phone" role="region" aria-label="Demo interactiva de Noronix OS">
               <div class="phone-screen">
                 <div class="phone-notch"></div>
                 <div class="app-head">
                   <div class="biz">
-                    <strong>Brilla App</strong>
+                    <strong>Noronix OS</strong>
                     <span data-es="Panel de tu negocio" data-en="Your business panel">Panel de tu negocio</span>
                   </div>
                   <div class="lang-toggle" role="group" aria-label="Idioma de la app">
@@ -580,7 +580,7 @@
       <section class="video-sec" id="video">
         <div class="wrap">
           <h2 data-i18n="video-h2">Mira cómo funciona, en minutos</h2>
-          <p class="video-sub" data-i18n="video-p">La explicación completa de Brilla App: reservas, el portal de tus clientes, la app de tu equipo y los cobros — todo en un solo sistema.</p>
+          <p class="video-sub" data-i18n="video-p">La explicación completa de Noronix OS: reservas, el portal de tus clientes, la app de tu equipo y los cobros — todo en un solo sistema.</p>
           <div class="video-frame">
             <video controls preload="metadata" playsinline poster="assets/demo-poster.png">
               <source src="assets/demo-explicacion.mp4" type="video/mp4" />
@@ -600,7 +600,7 @@
           <div class="sec-head">
             <p class="sec-num" data-i18n="sec-features-num">01 · FUNCIONES</p>
             <h2 data-i18n="f-h2">Todo el negocio en una sola app. Nada de cuadernos, nada de mensajes perdidos.</h2>
-            <p data-i18n="f-sub">Cada función nació de un problema real en la calle: un trabajo olvidado, una hora no anotada, un cliente que no pagó. Esto es lo que Brilla resuelve.</p>
+            <p data-i18n="f-sub">Cada función nació de un problema real en la calle: un trabajo olvidado, una hora no anotada, un cliente que no pagó. Esto es lo que Noronix OS resuelve.</p>
           </div>
           <div class="features">
             <div class="feature">
@@ -611,7 +611,7 @@
             <div class="feature">
               <span class="n">2</span>
               <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#144e96" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span data-i18n="f2t">Portal del cliente para reservar en línea</span></h3>
-              <p data-i18n="f2p">Tu cliente ve su próxima visita, agrega extras (horno, nevera, ventanas, lo que tú vendas), pide cambios, cancela según tu política y <strong>reserva en línea desde su portal</strong>. Tú cobras con tu propio Square, como siempre — Brilla nunca toca tu dinero — y sin perseguir a nadie por Zelle o por texto.</p>
+              <p data-i18n="f2p">Tu cliente ve su próxima visita, agrega extras (horno, nevera, ventanas, lo que tú vendas), pide cambios, cancela según tu política y <strong>reserva en línea desde su portal</strong>. Tú cobras con tu propio Square, como siempre — Noronix OS nunca toca tu dinero — y sin perseguir a nadie por Zelle o por texto.</p>
             </div>
             <div class="feature">
               <span class="n">3</span>
@@ -648,12 +648,12 @@
           <div class="sec-head">
             <p class="sec-num" data-i18n="sec-trades-num">02 · GIROS</p>
             <h2 data-i18n="t-h2">Un sistema, todos los negocios de servicios</h2>
-            <p data-i18n="t-sub">La estructura es la misma en todo negocio que trabaja con citas y clientes — con equipo o por tu cuenta: reservar, llegar, hacer el trabajo, cobrar. Brilla se adapta a lo que tú vendes — incluidos los servicios a domicilio.</p>
+            <p data-i18n="t-sub">La estructura es la misma en todo negocio que trabaja con citas y clientes — con equipo o por tu cuenta: reservar, llegar, hacer el trabajo, cobrar. Noronix OS se adapta a lo que tú vendes — incluidos los servicios a domicilio.</p>
           </div>
           <div class="trades-grid">
             <figure class="photo-card" style="margin:0">
               <img src="assets/jardin.webp" alt="Trabajador de lawn care cortando la grama de una casa suburbana al atardecer" decoding="async" />
-              <figcaption data-i18n="figcap">De la grama a la piscina y más allá: si tu negocio trabaja con citas y clientes — con equipo o solo — Brilla lo ordena.</figcaption>
+              <figcaption data-i18n="figcap">De la grama a la piscina y más allá: si tu negocio trabaja con citas y clientes — con equipo o solo — Noronix OS lo ordena.</figcaption>
             </figure>
             <ul class="trade-list">
               <li><strong data-i18n="tn1">Limpieza de casas</strong><span data-i18n="td1">Tarifas por tamaño de casa, planes recurrentes con descuento y extras por visita.</span></li>
@@ -678,7 +678,7 @@
           <div class="proof-copy">
             <p class="sec-num" data-i18n="sec-proof-num">03 · PRUEBA REAL</p>
             <h2 data-i18n="p-h2">No es una idea. Ya trabaja todos los días.</h2>
-            <p data-i18n="p-p1">Brilla nació dentro de una compañía real de servicios de Orlando, Florida, porque las plataformas grandes eran caras y solo en inglés. Ahí se usa a diario: la agenda del día, el reloj de entrada y salida, el portal donde los clientes reservan en línea y los recibos que salen solos. Los cobros van por su propio Square, como siempre — Brilla nunca toca ese dinero.</p>
+            <p data-i18n="p-p1">Noronix OS nació dentro de una compañía real de servicios de Orlando, Florida, porque las plataformas grandes eran caras y solo en inglés. Ahí se usa a diario: la agenda del día, el reloj de entrada y salida, el portal donde los clientes reservan en línea y los recibos que salen solos. Los cobros van por su propio Square, como siempre — Noronix OS nunca toca ese dinero.</p>
             <p data-i18n="p-p2">Ahora ese mismo sistema está disponible para tu negocio, con tus precios, tus servicios y tu equipo — o contigo solo, si trabajas por tu cuenta.</p>
             <div class="proof-stats">
               <div><strong data-i18n="st1v">7 días</strong><span data-i18n="st1l">a la semana en operación real</span></div>
@@ -695,13 +695,13 @@
           <div class="sec-head">
             <p class="sec-num" data-i18n="sec-price-num">04 · PRECIO</p>
             <h2 data-i18n="pr-h2">Un precio. Todo incluido. Sin letra pequeña.</h2>
-            <p data-i18n="pr-sub">Las plataformas grandes cobran por niveles y te dejan lo bueno para el plan caro. Brilla cobra una sola mensualidad con todo adentro.</p>
+            <p data-i18n="pr-sub">Las plataformas grandes cobran por niveles y te dejan lo bueno para el plan caro. Noronix OS cobra una sola mensualidad con todo adentro.</p>
           </div>
           <div class="founder-band">
             <div class="fb-head">
               <p class="fb-kicker" data-i18n="fb-kicker">Oferta de fundadores</p>
               <h3 data-i18n="fb-h3">Solo 10 cuentas de fundador</h3>
-              <p data-i18n="fb-p">Estamos abriendo Brilla con un grupo pequeño de negocios para crecer con ellos. Cuando se llenen las 10, la oferta se cierra.</p>
+              <p data-i18n="fb-p">Estamos abriendo Noronix OS con un grupo pequeño de negocios para crecer con ellos. Cuando se llenen las 10, la oferta se cierra.</p>
             </div>
             <ul>
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="fb1">Setup gratis: cargamos tu negocio por ti</span></li>
@@ -713,7 +713,7 @@
           <div class="price-layout">
             <div>
               <div class="price-card">
-                <p class="p-name" data-i18n="pcard-name">Brilla App · Plan único</p>
+                <p class="p-name" data-i18n="pcard-name">Noronix OS · Plan único</p>
                 <p class="p-amount">$24.99<small data-i18n="pcard-per"> /mes</small></p>
                 <ul>
                   <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="pl1">Reservas, agenda y visitas recurrentes</span></li>
@@ -732,7 +732,7 @@
                 <label for="payRange"><span data-i18n="calc-label">Hoy pago por mi software:</span> <span class="paying" id="payNow">$129</span><span data-i18n="calc-per">/mes</span></label>
                 <input type="range" id="payRange" min="49" max="249" step="1" value="129" />
                 <div class="calc-out">
-                  <div><strong id="saveMonth">$104.01</strong><span data-i18n="calc-save-m">ahorro al mes con Brilla</span></div>
+                  <div><strong id="saveMonth">$104.01</strong><span data-i18n="calc-save-m">ahorro al mes con Noronix OS</span></div>
                   <div><strong id="saveYear">$1,248.12</strong><span data-i18n="calc-save-y">ahorro al año</span></div>
                 </div>
               </div>
@@ -741,48 +741,48 @@
               <div class="compare">
                 <table>
                   <thead>
-                    <tr><th scope="col" data-i18n="th-compare">Comparación</th><th scope="col" class="brilla-col">Brilla App</th><th scope="col">Jobber</th><th scope="col">Housecall Pro</th></tr>
+                    <tr><th scope="col" data-i18n="th-compare">Comparación</th><th scope="col" class="brilla-col">Noronix OS</th><th scope="col">Jobber</th><th scope="col">Housecall Pro</th></tr>
                   </thead>
                   <tbody>
                     <tr>
                       <td class="row-head" data-th="" data-i18n="rh1">Precio mensual</td>
-                      <td class="brilla-col price-cell" data-th="Brilla App">$24.99</td>
+                      <td class="brilla-col price-cell" data-th="Noronix OS">$24.99</td>
                       <td data-th="Jobber" data-i18n="jc1"><span class="price-cell">$49 – $249</span> según el plan</td>
                       <td data-th="Housecall Pro" data-i18n="hc1"><span class="price-cell">$59 – $149+</span> según el plan</td>
                     </tr>
                     <tr>
                       <td class="row-head" data-th="" data-i18n="rh2">Español completo</td>
-                      <td class="brilla-col yes" data-th="Brilla App" data-i18n="bc2">Sí — app, portal y recibos</td>
+                      <td class="brilla-col yes" data-th="Noronix OS" data-i18n="bc2">Sí — app, portal y recibos</td>
                       <td class="no" data-th="Jobber" data-i18n="jc2">No — solo inglés</td>
                       <td class="no" data-th="Housecall Pro" data-i18n="hc2">No — solo inglés</td>
                     </tr>
                     <tr>
                       <td class="row-head" data-th="" data-i18n="rh3">Portal del cliente para reservar en línea</td>
-                      <td class="brilla-col yes" data-th="Brilla App" data-i18n="bc3">Incluido</td>
+                      <td class="brilla-col yes" data-th="Noronix OS" data-i18n="bc3">Incluido</td>
                       <td data-th="Jobber" data-i18n="jc3">En planes superiores</td>
                       <td data-th="Housecall Pro" data-i18n="hc3">En planes superiores</td>
                     </tr>
                     <tr>
                       <td class="row-head" data-th="" data-i18n="rh4">Trabajos en orden + checklist para el equipo</td>
-                      <td class="brilla-col yes" data-th="Brilla App" data-i18n="bc4">Incluido</td>
+                      <td class="brilla-col yes" data-th="Noronix OS" data-i18n="bc4">Incluido</td>
                       <td data-th="Jobber" data-i18n="jc4">Parcial, según el plan</td>
                       <td data-th="Housecall Pro" data-i18n="hc4">Parcial, según el plan</td>
                     </tr>
                     <tr>
                       <td class="row-head" data-th="" data-i18n="rh5">Horas extra y pago calculados solos</td>
-                      <td class="brilla-col yes" data-th="Brilla App" data-i18n="bc5">Incluido</td>
+                      <td class="brilla-col yes" data-th="Noronix OS" data-i18n="bc5">Incluido</td>
                       <td class="no" data-th="Jobber" data-i18n="jc5">Requiere otra herramienta</td>
                       <td class="no" data-th="Housecall Pro" data-i18n="hc5">Requiere otra herramienta</td>
                     </tr>
                     <tr>
                       <td class="row-head" data-th="" data-i18n="rh6">Precios ocultos para empleados</td>
-                      <td class="brilla-col yes" data-th="Brilla App" data-i18n="bc6">Incluido, por empleado</td>
+                      <td class="brilla-col yes" data-th="Noronix OS" data-i18n="bc6">Incluido, por empleado</td>
                       <td class="no" data-th="Jobber" data-i18n="jc6">No</td>
                       <td class="no" data-th="Housecall Pro" data-i18n="hc6">No</td>
                     </tr>
                     <tr>
                       <td class="row-head" data-th="" data-i18n="rh7">Inventario y gastos fijos</td>
-                      <td class="brilla-col yes" data-th="Brilla App" data-i18n="bc7">Incluido</td>
+                      <td class="brilla-col yes" data-th="Noronix OS" data-i18n="bc7">Incluido</td>
                       <td class="no" data-th="Jobber" data-i18n="jc7">No</td>
                       <td class="no" data-th="Housecall Pro" data-i18n="hc7">No</td>
                     </tr>
@@ -863,11 +863,11 @@
             </details>
             <details>
               <summary data-i18n="q2">¿Funciona para mi negocio si no es de servicios a domicilio?</summary>
-              <p data-i18n="a2">Sí. Brilla sirve para cualquier negocio de servicios que trabaje con citas y clientes — con equipo o completamente solo: reservas, trabajos en orden, checklist por visita, tus horas (o las de tu equipo) y el portal para que tus clientes reserven en línea. Y también sirve para los servicios a domicilio — limpieza, lawn care, piscinas, pressure washing, handyman, plomería, HVAC, pintura y pest control, entre otros.</p>
+              <p data-i18n="a2">Sí. Noronix OS sirve para cualquier negocio de servicios que trabaje con citas y clientes — con equipo o completamente solo: reservas, trabajos en orden, checklist por visita, tus horas (o las de tu equipo) y el portal para que tus clientes reserven en línea. Y también sirve para los servicios a domicilio — limpieza, lawn care, piscinas, pressure washing, handyman, plomería, HVAC, pintura y pest control, entre otros.</p>
             </details>
             <details>
               <summary data-i18n="q3">¿Necesito instalar algo o comprar equipos?</summary>
-              <p data-i18n="a3">No. Brilla es una app web: funciona en tu celular — y en el de tu equipo, si tienes uno — iPhone o Android, sin instalaciones ni equipos especiales. Cada cliente accede a su portal con su propio enlace.</p>
+              <p data-i18n="a3">No. Noronix OS es una app web: funciona en tu celular — y en el de tu equipo, si tienes uno — iPhone o Android, sin instalaciones ni equipos especiales. Cada cliente accede a su portal con su propio enlace.</p>
             </details>
             <details>
               <summary data-i18n="q4">¿Mis empleados verían cuánto cobro?</summary>
@@ -879,7 +879,7 @@
             </details>
             <details>
               <summary data-i18n="q6">¿Quién cobra el dinero de mis clientes?</summary>
-              <p data-i18n="a6">Tú. Tus clientes reservan en línea desde su portal — y tú cobras con <strong>tu propia cuenta de Square</strong>, como siempre, directo a tu negocio. <strong>Brilla nunca toca tu dinero.</strong> Y cada cobro genera su recibo en inglés automáticamente.</p>
+              <p data-i18n="a6">Tú. Tus clientes reservan en línea desde su portal — y tú cobras con <strong>tu propia cuenta de Square</strong>, como siempre, directo a tu negocio. <strong>Noronix OS nunca toca tu dinero.</strong> Y cada cobro genera su recibo en inglés automáticamente.</p>
             </details>
             <details>
               <summary data-i18n="q7">¿Cuánto cuesta empezar? ¿Hay costo de setup?</summary>
@@ -890,8 +890,8 @@
               <p data-i18n="a8">Sí. La <a href="#demo-vivo">demo en vivo</a> está abierta ahora mismo con una compañía de ejemplo (código <strong>DEMO-GDTHXW</strong>), sin registro. Y al abrir tu cuenta tienes un periodo de prueba: si no te convence, no sigues — es mes a mes, sin contrato.</p>
             </details>
             <details>
-              <summary data-i18n="q9">Trabajo solo, sin empleados. ¿Brilla me sirve?</summary>
-              <p data-i18n="a9">Sí — Brilla no exige tener equipo. Tú eres tu único usuario: llevas tus reservas, tu calendario completo, tus clientes y tus cobros, y registras tus propias horas con entrada y salida, igual que lo haría un empleado. Y cuando contrates a tu primera ayuda, la agregas en minutos y todo sigue igual.</p>
+              <summary data-i18n="q9">Trabajo solo, sin empleados. ¿Noronix OS me sirve?</summary>
+              <p data-i18n="a9">Sí — Noronix OS no exige tener equipo. Tú eres tu único usuario: llevas tus reservas, tu calendario completo, tus clientes y tus cobros, y registras tus propias horas con entrada y salida, igual que lo haría un empleado. Y cuando contrates a tu primera ayuda, la agregas en minutos y todo sigue igual.</p>
             </details>
           </div>
         </div>
@@ -914,7 +914,7 @@
 
     <footer>
       <div class="wrap">
-        <span data-i18n="foot-1"><strong>Brilla App</strong> · Sistema para negocios de servicios</span>
+        <span data-i18n="foot-1"><strong>Noronix OS</strong> · El sistema operativo de tu negocio</span>
         <span data-i18n="foot-2">Orlando, Florida · Español / English</span>
         <span class="foot-contact"><a href="https://www.instagram.com/getbrillaapp" target="_blank" rel="noopener">Instagram&nbsp;@getbrillaapp</a> · <a href="mailto:hello@brillaapp.com">hello@brillaapp.com</a></span>
       </div>
@@ -1081,11 +1081,11 @@
         var EN = {
           'nav-demo': 'See the demo', 'nav-video': 'Video',
           'video-h2': 'Watch how it works, in minutes',
-          'video-p': 'The full Brilla App walkthrough: bookings, your client portal, your crew\u2019s app and payments \u2014 all in one system.',
+          'video-p': 'The full Noronix OS walkthrough: bookings, your client portal, your crew\u2019s app and payments \u2014 all in one system.',
           'video-note': 'Short on time? Scroll back up to the interactive demo at the top and explore it yourself, no sign-up needed \u2014 or jump straight into the <a href="#demo-vivo">live demo</a>.',
           'video-fallback': 'Watch the live demo', 'nav-features': 'Features', 'nav-trades': 'Industries', 'nav-price': 'Pricing', 'nav-faq': 'FAQ', 'nav-livedemo': 'Live demo',
           'h1': 'Your service business, <span class="hl">in order</span> — from booking to payment.',
-          'lede': 'Brilla App is the complete system for service businesses: <strong>bookings, a client portal for online booking, an app for your crew — or for you, if you work solo — with jobs in order, checklists, hours and pay</strong>. Whether you run a crew or work solo, it works for any business that runs on appointments and clients — and yes, for home services too. Your clients book online — and you get paid through your own Square, like always: Brilla never touches your money. In Spanish and English, because your crew and your clients don\u2019t always speak the same language.',
+          'lede': 'Noronix OS is the operating system for your business: <strong>bookings, a client portal for online booking, an app for your crew — or for you, if you work solo — with jobs in order, checklists, hours and pay</strong>. Whether you run a crew or work solo, it works for any business that runs on appointments and clients — and yes, for home services too. Your clients book online — and you get paid through your own Square, like always: Noronix OS never touches your money. In Spanish and English, because your crew and your clients don\u2019t always speak the same language.',
           'cta-demo': 'See the live demo', 'cta-how': 'See how it works',
           'tag-per': '/mo', 'tag-incl': 'EVERYTHING INCLUDED',
           'proof-line': 'Not an idea on paper: <strong>it\u2019s already running every day in a real service company in Orlando, Florida</strong> — scheduling jobs, tracking hours and getting paid through its own Square, like always.',
@@ -1093,11 +1093,11 @@
           'strip-lead': 'Made for:', 'chip-cleaning': 'House cleaning', 'chip-pools': 'Pools', 'chip-plumbing': 'Plumbing', 'chip-painting': 'Painting',
           'sec-features-num': '01 · FEATURES', 'sec-trades-num': '02 · INDUSTRIES', 'sec-proof-num': '03 · REAL PROOF', 'sec-price-num': '04 · PRICING', 'sec-demo-num': '05 · LIVE DEMO', 'sec-faq-num': '06 · FAQ',
           'f-h2': 'Your whole business in one app. No notebooks, no lost messages.',
-          'f-sub': 'Every feature was born from a real problem in the field: a forgotten job, an unlogged hour, a client who never paid. This is what Brilla solves.',
+          'f-sub': 'Every feature was born from a real problem in the field: a forgotten job, an unlogged hour, a client who never paid. This is what Noronix OS solves.',
           'f1t': 'Bookings &amp; schedule',
           'f1p': 'Every new client is entered once: the job lands on the schedule and the client gets their own portal. Recurring visits — weekly, biweekly or monthly — schedule themselves with your price and your frequency discount.',
           'f2t': 'Client portal for online booking',
-          'f2p': 'Your client sees their next visit, adds extras (oven, fridge, windows, whatever you sell), requests changes, cancels under your policy and <strong>books online right in their portal</strong>. You get paid through your own Square, like always — Brilla never touches your money — without chasing anyone over Zelle or text.',
+          'f2p': 'Your client sees their next visit, adds extras (oven, fridge, windows, whatever you sell), requests changes, cancels under your policy and <strong>books online right in their portal</strong>. You get paid through your own Square, like always — Noronix OS never touches your money — without chasing anyone over Zelle or text.',
           'f3t': 'Crew app — or your own day, if you work solo',
           'f3p': 'When they open the app, your employee sees the day ready: jobs in order, with each home\u2019s address, service and notes. No digging through chats to find the client. Every job carries its checklist so nothing gets skipped. Working solo? It\u2019s the same ready day — just built for you.',
           'f4t': 'Hours and pay, no calculator needed',
@@ -1109,8 +1109,8 @@
           'f7t': 'Truly bilingual: Spanish &amp; English',
           'f7p': 'The whole platform switches language with one tap: the crew app, the client portal and the receipts. Your crew works in Spanish and your clients in English \u2014 or the other way around \u2014 with nothing to translate by hand and no features cut in either language.',
           't-h2': 'One system, every kind of service business',
-          't-sub': 'The structure is the same in every business that runs on appointments and clients — with a crew or on your own: book it, show up, do the work, get paid. Brilla adapts to what you sell — including home services.',
-          'figcap': 'From lawns to pools and beyond: if your business runs on appointments and clients — crew or solo — Brilla keeps it organized.',
+          't-sub': 'The structure is the same in every business that runs on appointments and clients — with a crew or on your own: book it, show up, do the work, get paid. Noronix OS adapts to what you sell — including home services.',
+          'figcap': 'From lawns to pools and beyond: if your business runs on appointments and clients — crew or solo — Noronix OS keeps it organized.',
           'tn1': 'House cleaning', 'td1': 'Rates by home size, recurring plans with discounts and per-visit extras.',
           'tn2': 'Lawn care', 'td2': 'Daily routes, recurring visits that schedule themselves, and plans with your frequency discount.',
           'tn3': 'Pools', 'td3': 'A weekly route with a visit checklist and notes for each property.',
@@ -1122,25 +1122,25 @@
           'tn9': 'Mobile detailing &amp; pet grooming', 'td9': 'Appointments on route or at the client\u2019s door, with a per-client schedule and their own client portal.',
           'tn10': 'Moving &amp; junk removal', 'td10': 'Project jobs with a set price, an assigned crew and a wrap-up checklist.',
           'p-h2': 'Not an idea. It\u2019s already working every day.',
-          'p-p1': 'Brilla was born inside a real service company in Orlando, Florida, because the big platforms were expensive and English-only. There it\u2019s used daily: the day\u2019s schedule, the clock in and out, the portal where clients book online, and receipts that send themselves. Payments run through its own Square, like always — Brilla never touches that money.',
+          'p-p1': 'Noronix OS was born inside a real service company in Orlando, Florida, because the big platforms were expensive and English-only. There it\u2019s used daily: the day\u2019s schedule, the clock in and out, the portal where clients book online, and receipts that send themselves. Payments run through its own Square, like always — Noronix OS never touches that money.',
           'p-p2': 'Now that same system is available for your business, with your prices, your services and your crew — or with just you, if you work solo.',
           'st1v': '7 days', 'st1l': 'a week in real operation',
           'st2v': '2 languages', 'st2l': 'Spanish and English across the app',
           'st3v': '1 price', 'st3l': 'no tiers, no surprises',
           'pr-h2': 'One price. Everything included. No fine print.',
-          'pr-sub': 'The big platforms charge by tiers and save the good stuff for the expensive plan. Brilla charges a single monthly price with everything in.',
-          'pcard-name': 'Brilla App · One plan', 'pcard-per': ' /mo',
+          'pr-sub': 'The big platforms charge by tiers and save the good stuff for the expensive plan. Noronix OS charges a single monthly price with everything in.',
+          'pcard-name': 'Noronix OS · One plan', 'pcard-per': ' /mo',
           'pl1': 'Bookings, schedule &amp; recurring visits', 'pl2': 'Client portal for online booking',
           'pl3': 'Crew app (works solo too) with jobs in order &amp; checklists', 'pl4': 'Hours, overtime &amp; pay calculated automatically',
           'pl5': 'Automatic receipts in English', 'pl6': 'Income, inventory &amp; fixed costs',
           'pl7': 'Spanish &amp; English across the whole platform',
           'pcard-fine': 'No lock-in contract · Month to month · Founders: free setup &amp; a locked price for life',
           'fb-kicker': 'Founder offer', 'fb-h3': 'Only 10 founder accounts',
-          'fb-p': 'We\u2019re opening Brilla with a small group of businesses to grow alongside them. When the 10 spots are gone, the offer closes.',
+          'fb-p': 'We\u2019re opening Noronix OS with a small group of businesses to grow alongside them. When the 10 spots are gone, the offer closes.',
           'fb1': 'Free setup: we load your business for you', 'fb2': 'Your $24.99 price stays locked for life', 'fb3': 'A trial period so you can see it working',
           'fb-btn': 'Claim my founder account',
           'calc-h3': 'How much would you save?', 'calc-label': 'I currently pay for my software:', 'calc-per': '/mo',
-          'calc-save-m': 'saved per month with Brilla', 'calc-save-y': 'saved per year',
+          'calc-save-m': 'saved per month with Noronix OS', 'calc-save-y': 'saved per year',
           'th-compare': 'Comparison',
           'rh1': 'Monthly price', 'rh2': 'Full Spanish', 'rh3': 'Client portal for online booking',
           'rh4': 'Jobs in order + crew checklist', 'rh5': 'Overtime &amp; pay calculated automatically',
@@ -1161,21 +1161,21 @@
           'q1': 'Is it really bilingual, or just half-translated?',
           'a1': 'Fully: the crew app, the client portal and the receipts work in Spanish and English. Everyone uses their own language — your crew in Spanish, your clients in English, with zero friction.',
           'q2': 'Does it work for my business if it isn\u2019t a home-service business?',
-          'a2': 'Yes. Brilla works for any service business that runs on appointments and clients — with a crew or completely solo: bookings, jobs in order, a checklist per visit, your hours (or your crew\u2019s) and a portal where your clients book online. And it also works for home services — cleaning, lawn care, pools, pressure washing, handyman, plumbing, HVAC, painting and pest control, among others.',
+          'a2': 'Yes. Noronix OS works for any service business that runs on appointments and clients — with a crew or completely solo: bookings, jobs in order, a checklist per visit, your hours (or your crew\u2019s) and a portal where your clients book online. And it also works for home services — cleaning, lawn care, pools, pressure washing, handyman, plumbing, HVAC, painting and pest control, among others.',
           'q3': 'Do I need to install anything or buy equipment?',
-          'a3': 'No. Brilla is a web app: it runs on your phone — and your crew\u2019s, if you have one — iPhone or Android, with no installs and no special equipment. Each client reaches their portal through their own link.',
+          'a3': 'No. Noronix OS is a web app: it runs on your phone — and your crew\u2019s, if you have one — iPhone or Android, with no installs and no special equipment. Each client reaches their portal through their own link.',
           'q4': 'Would my employees see what I charge?',
           'a4': 'Only if you want them to. Prices are hidden per employee: your helper sees addresses, services and notes, but no amounts. Income and reports stay with you and whoever you authorize.',
           'q5': 'Is there a contract or lock-in?',
           'a5': 'No. It\u2019s month to month at $24.99 with everything included, and you can cancel anytime: no penalties, no hostage-taking. The first 10 businesses join as founders, with free setup and their price locked for life.',
           'q6': 'Who actually collects my clients\u2019 money?',
-          'a6': 'You do. Your clients book online in their portal \u2014 and you get paid through <strong>your own Square account</strong>, like always, straight to your business \u2014 Brilla never touches your money. Every payment automatically generates its receipt in English.',
+          'a6': 'You do. Your clients book online in their portal \u2014 and you get paid through <strong>your own Square account</strong>, like always, straight to your business \u2014 Noronix OS never touches your money. Every payment automatically generates its receipt in English.',
           'q7': 'How much does it cost to start? Is there a setup fee?',
           'a7': 'For the 10 founding businesses, setup is <strong>free</strong>: we load your services, your prices, your clients and your crew (if you have one), and you\u2019re working the same day. You never fight with settings or migrations.',
           'q8': 'Can I try it before paying?',
           'a8': 'Yes. The <a href="#demo-vivo">live demo</a> is open right now with a sample company (code <strong>DEMO-GDTHXW</strong>), no sign-up needed. And when you open your account you get a trial period: if it doesn\u2019t convince you, you don\u2019t continue \u2014 it\u2019s month to month, no contract.',
-          'q9': 'I work alone, with no employees. Is Brilla still for me?',
-          'a9': 'Yes — Brilla doesn\u2019t require a crew. You\u2019re your own only user: you keep your bookings, your full calendar, your clients and your payments, and you log your own hours with clock in and out, just like an employee would. And when you hire your first helper, you add them in minutes and everything keeps working the same.',
+          'q9': 'I work alone, with no employees. Is Noronix OS still for me?',
+          'a9': 'Yes — Noronix OS doesn\u2019t require a crew. You\u2019re your own only user: you keep your bookings, your full calendar, your clients and your payments, and you log your own hours with clock in and out, just like an employee would. And when you hire your first helper, you add them in minutes and everything keeps working the same.',
           'dm-h2': 'Don\u2019t take our word for it: go in and use it yourself',
           'dm-sub': 'The real app is live right now with a sample company, <strong>Demo · Sunshine Pool Care</strong>, loaded with fictional jobs, clients and crew. Sign in as the owner, as an employee or as a client \u2014 and see exactly what your business would look like.',
           'dm1n': 'STEP 1', 'dm1t': 'Open the live app',
@@ -1189,7 +1189,7 @@
           'fin-h2': 'Your next job could already be booked, paid and checklisted.',
           'fin-p': 'See it with your own services and prices. No commitment, and in your language.',
           'fin-btn': 'See the live demo',
-          'foot-1': '<strong>Brilla App</strong> · The system for service businesses',
+          'foot-1': '<strong>Noronix OS</strong> · The operating system for your business',
           'foot-2': 'Orlando, Florida · Spanish / English'
         };
         var DEMO_LINK = {
