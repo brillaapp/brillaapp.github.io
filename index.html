@@ -634,7 +634,7 @@
           </div>
           <div class="hero-media reveal">
             <div class="hero-video-frame">
-              <video autoplay muted loop playsinline preload="auto" poster="assets/promo-noronix-poster2.jpg" aria-label="Video promocional de Noronix Group">
+              <video muted loop playsinline preload="auto" poster="assets/promo-noronix-poster3.jpg" aria-label="Video promocional de Noronix Group">
                 <source src="assets/promo-noronix.mp4" type="video/mp4" />
               </video>
               <span class="hero-video-chip" data-i18n="hero-chip">Noronix Group · Páginas web + sistema</span>
@@ -1697,6 +1697,22 @@
           });
         })();
 
+        /* R4.1: el teléfono del hero arranca el promo ya en marcha (segundo 2.5),
+           saltando la intro de logo: se busca la posición antes de dar play,
+           así el primer cuadro visible es el póster vivo o el sistema trabajando,
+           nunca la losa negra con el logo. */
+        (function () {
+          var hv = document.querySelector('.hero-video-frame video');
+          if (!hv) return;
+          function start() {
+            try { if (hv.currentTime < 2.5) hv.currentTime = 2.5; } catch (e) {}
+            var p = hv.play();
+            if (p && p.catch) p.catch(function () {});
+          }
+          if (hv.readyState >= 1) start();
+          else hv.addEventListener('loadedmetadata', start);
+        })();
+
         /* Modo captura: ?shot=hero|story0..3|band|web|proof|final — fija la escena para verificación visual. */
         var q = new URLSearchParams(location.search);
         if (q.has('shot')) {
@@ -1805,7 +1821,7 @@
               var p = clamp(-hr.top / total);
               if (heroVid) {
                 heroVid.style.transform = 'scale(' + (1.22 - 0.22 * p).toFixed(3) + ')';
-                heroVid.style.filter = 'brightness(' + (0.76 + 0.3 * p).toFixed(3) + ') saturate(' + (0.92 + 0.14 * p).toFixed(3) + ')';
+                heroVid.style.filter = 'brightness(' + (0.88 + 0.18 * p).toFixed(3) + ') saturate(' + (0.97 + 0.09 * p).toFixed(3) + ')';
               }
               if (ghost) ghost.style.transform = 'translateX(' + (-2 - 9 * p).toFixed(2) + '%)';
               if (heroCopy) heroCopy.style.transform = 'translateY(' + (-20 * p).toFixed(1) + 'px)';
