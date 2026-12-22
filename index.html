@@ -502,9 +502,89 @@
         .marquee-track { animation: none; }
       }
     </style>
+
+    <style>
+      /* ================= ROUND 4 · FUTURISTA ================= */
+      body { background: #040a14; }
+      ::selection { background: rgba(255,183,3,.88); color: #171106; }
+
+      /* velo de apertura: el lockup entra y la cortina sube */
+      .r4-veil { position: fixed; inset: 0; z-index: 200; background: #04090f; display: grid; place-items: center; pointer-events: none; animation: r4veil 1s cubic-bezier(.76,0,.24,1) .55s both; }
+      .r4-veil img { width: min(320px, 64vw); height: auto; animation: r4veilimg 1.55s ease both; }
+      @keyframes r4veil { to { transform: translateY(-101%); visibility: hidden; } }
+      @keyframes r4veilimg { 0% { opacity: 0; transform: scale(.93); filter: blur(8px); } 42% { opacity: 1; transform: scale(1); filter: blur(0); } 100% { opacity: 1; transform: scale(1.015); filter: blur(0); } }
+      @media (prefers-reduced-motion: reduce) { .r4-veil { display: none; } }
+      .shot .r4-veil { display: none !important; }
+
+      /* hero fijado: la escena respira con el scroll */
+      .r4-hero { background: #04090f; overflow: visible; } /* sin esto, el overflow:hidden de .hero-cine mata el sticky del pin */
+      @media (min-width: 921px) {
+        .r4-hero { height: 205vh; padding: 0; }
+        .hero-pin { position: sticky; top: 0; height: 100vh; min-height: 620px; display: flex; align-items: center; overflow: hidden; }
+        .hero-pin .wrap { width: 100%; }
+      }
+      @media (max-width: 920px) { .hero-pin { position: relative; overflow: hidden; } }
+      .hero-ghost { position: absolute; top: 5%; left: -1%; z-index: 0; font-family: var(--font-disp); font-size: clamp(9rem, 22.5vw, 22rem); line-height: 1; letter-spacing: .02em; color: transparent; -webkit-text-stroke: 1.5px rgba(125,180,240,.15); white-space: nowrap; pointer-events: none; user-select: none; }
+      .hero-hint { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--ink-2); }
+      .hero-hint span { font-size: .66rem; font-weight: 700; letter-spacing: .34em; text-transform: uppercase; padding-left: .34em; }
+      .hero-hint i { display: block; width: 1px; height: 42px; background: linear-gradient(180deg, var(--amber), transparent); transform-origin: top; animation: r4hint 2.2s ease-in-out infinite; }
+      @keyframes r4hint { 0%, 100% { transform: scaleY(.3); opacity: .45; } 50% { transform: scaleY(1); opacity: 1; } }
+      @media (max-width: 920px) { .hero-hint { display: none; } }
+      @media (prefers-reduced-motion: reduce) { .hero-hint i { animation: none; } }
+
+      /* entrada cinematográfica al cargar (los primeros 3 segundos) */
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-cine .scene-bg { animation: r4zoom 3s cubic-bezier(.2,.7,.2,1) both; }
+        @keyframes r4zoom { from { transform: scale(1.15); } to { transform: scale(1); } }
+        .hero-kicker { animation: r4rise 1s cubic-bezier(.2,.7,.2,1) .6s both; }
+        .hero-giant { animation: r4rise2 1.3s cubic-bezier(.16,.8,.24,1) .78s both; }
+        .hero-sub { animation: r4rise 1s ease 1.12s both; }
+        .hero-cine .cta-row { animation: r4rise 1s ease 1.28s both; }
+        .hero-cine .proof-line { animation: r4rise 1s ease 1.44s both; }
+        .hero-media { animation: r4fade 1.3s ease .95s both; }
+        @keyframes r4rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+        @keyframes r4rise2 { from { opacity: 0; transform: translateY(52px); filter: blur(12px); } to { opacity: 1; transform: none; filter: blur(0); } }
+        @keyframes r4fade { from { opacity: 0; } to { opacity: 1; } }
+      }
+
+      /* reveals con desenfoque cinematográfico */
+      .reveal { filter: blur(5px); }
+      .reveal.in { filter: blur(0); }
+      .shot .reveal { filter: none !important; }
+      @media (prefers-reduced-motion: reduce) { .reveal { filter: none; } }
+
+      /* entradas escalonadas por grupo (las pone el motor R4) */
+      .r4rv { opacity: 0; transform: translateY(24px); filter: blur(4px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease; transition-delay: var(--d, 0s); }
+      .r4rv.in { opacity: 1; transform: none; filter: blur(0); }
+      .shot .r4rv { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+      @media (prefers-reduced-motion: reduce) { .r4rv { opacity: 1; transform: none; filter: none; transition: none; } }
+
+      /* riel de progreso de la demo + inclinación del teléfono */
+      .story-steps { position: relative; }
+      .story-railfill { position: absolute; left: 0; top: 0; width: 2px; height: 0; background: linear-gradient(180deg, var(--amber), rgba(255,183,3,.2)); z-index: 1; pointer-events: none; }
+      @media (max-width: 920px) { .story-railfill { display: none; } }
+      .story .phone { will-change: transform; }
+
+      /* marquesina con fundido en los bordes */
+      .marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+
+      /* líneas gigantes: la entrada la maneja el motor R4 */
+      .giant-band .giant-line, .photo-band-cap { will-change: clip-path, transform; }
+      @media (min-width: 921px) { .giant-band { padding: 150px 0 140px; } }
+
+      /* botón principal con luz propia */
+      .btn-demo { background: linear-gradient(135deg, #1a5fb4, #0d3468); box-shadow: 0 10px 30px rgba(47,143,224,.35); }
+      .btn-demo:hover { background: linear-gradient(135deg, #2270cc, #11427e); }
+
+      /* cierre: la invitación a conversar */
+      .final-dm { margin: 28px auto 0; max-width: 38em; color: var(--ink-2); font-size: 1.03rem; }
+      .final-dm a { color: var(--amber); font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(255,183,3,.45); }
+      .final-dm a:hover { border-bottom-color: var(--amber); }
+    </style>
   </head>
   <body>
     <div id="scrollProgress" aria-hidden="true"></div>
+    <div class="r4-veil" aria-hidden="true"><img src="assets/noronix-lockup-white.png" alt="" /></div>
 
     <header class="topbar">
       <div class="wrap topbar-in">
@@ -528,11 +608,13 @@
 
     <main id="top">
       <!-- ================= HERO ================= -->
-      <div class="hero-cine">
+      <div class="hero-cine r4-hero">
+        <div class="hero-pin">
         <div class="scene-bg" aria-hidden="true" style="background-image:url('assets/scene-hero-poster.jpg')">
           <video class="bgvid" muted loop playsinline autoplay preload="metadata" poster="assets/scene-hero-poster.jpg" data-vd="assets/scene-hero.mp4" data-vm="assets/scene-hero-m.mp4"></video>
           <div class="scene-shade"></div>
         </div>
+        <div class="hero-ghost" aria-hidden="true">NORONIX OS</div>
         <div class="wrap hero-cine-grid">
           <div class="reveal">
             <p class="hero-kicker" data-i18n="hero-kicker">NORONIX OS · EL SISTEMA OPERATIVO DE TU NEGOCIO</p>
@@ -558,6 +640,9 @@
               <span class="hero-video-chip" data-i18n="hero-chip">Noronix Group · Páginas web + sistema</span>
             </div>
           </div>
+        </div>
+      
+        <div class="hero-hint" aria-hidden="true"><span>Desliza · Scroll</span><i></i></div>
         </div>
       </div>
 
@@ -1117,6 +1202,7 @@
             </a>
             <a class="btn btn-ghost" href="mailto:contact@noronix.com" data-i18n="fin-btn2">Escríbenos por correo</a>
           </div>
+          <p class="final-dm" data-i18n="fin-dm">¿Quieres algo así para tu negocio? <a href="https://www.instagram.com/noronixgroup" target="_blank" rel="noopener">Escríbenos por Instagram a @noronixgroup</a> y conversamos.</p>
         </div>
       </div>
     </main>
@@ -1302,6 +1388,7 @@
           'pc3link': 'See the live site ↗',
           'fin-giant': 'Your business,<br /><span class="hl">on another level.</span>',
           'fin-btn2': 'Email us',
+          'fin-dm': 'Want something like this for your business? <a href="https://www.instagram.com/noronixgroup" target="_blank" rel="noopener">Message us on Instagram at @noronixgroup</a> and let\u2019s talk.',
           'lede': 'Noronix OS is the operating system for your business: <strong>bookings, a client portal for online booking, an app for your crew — or for you, if you work solo — with jobs in order, checklists, hours and pay</strong>. Whether you run a crew or work solo, it works for any business that runs on appointments and clients — and yes, for home services too. Your clients book online — and you get paid through your own Square, like always: Noronix OS never touches your money. In Spanish and English, because your crew and your clients don\u2019t always speak the same language.',
           'cta-demo': 'See the live demo', 'cta-how': 'See how it works',
           'tag-per': '/mo', 'tag-incl': 'EVERYTHING INCLUDED',
@@ -1634,6 +1721,116 @@
             draw();
           }, 400);
         }
+      })();
+    </script>
+
+    <script>
+      /* ===== ROUND 4 · motor de scroll cinematográfico =====
+         Hero fijado que respira con el scroll, líneas gigantes que se
+         revelan por trazo, riel de progreso en la demo, inclinación
+         del teléfono y entradas escalonadas por grupo. Sin librerías. */
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var capture = q.has('cap');
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var wide = window.matchMedia('(min-width: 921px)');
+
+        /* ----- entradas escalonadas por grupo ----- */
+        var groups = ['.feature', '.steps .step', '.incl-grid > div', '.demo-steps .demo-step', '.trade-list li', '.faq details', '.trades-strip .chip'];
+        var items = [];
+        groups.forEach(function (sel) {
+          Array.prototype.slice.call(document.querySelectorAll(sel)).forEach(function (el, i) {
+            if (el.classList.contains('reveal')) return;
+            el.classList.add('r4rv');
+            el.style.setProperty('--d', (i % 4) * 0.07 + 's');
+            items.push(el);
+          });
+        });
+        if ('IntersectionObserver' in window && !capture) {
+          var io4 = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io4.unobserve(e.target); } });
+          }, { threshold: 0.12 });
+          items.forEach(function (el) { io4.observe(el); });
+        } else {
+          items.forEach(function (el) { el.classList.add('in'); });
+        }
+
+        if (reduced) return;
+
+        /* ----- elementos del motor ----- */
+        var hero = document.querySelector('.r4-hero');
+        var heroVid = hero ? hero.querySelector('.scene-bg video') : null;
+        var ghost = document.querySelector('.hero-ghost');
+        var heroCopy = document.querySelector('.hero-cine-grid > .reveal');
+        var heroMedia = document.querySelector('.hero-media');
+        var hint = document.querySelector('.hero-hint');
+        var bandLines = Array.prototype.slice.call(document.querySelectorAll('.giant-band .giant-line'));
+        var caps = Array.prototype.slice.call(document.querySelectorAll('.photo-band-cap'));
+        var story = document.querySelector('.story');
+        var stepsBox = document.querySelector('.story-steps');
+        var phone = document.querySelector('.story .phone');
+        var rail = null;
+        if (stepsBox) {
+          rail = document.createElement('div');
+          rail.className = 'story-railfill';
+          rail.setAttribute('aria-hidden', 'true');
+          stepsBox.appendChild(rail);
+        }
+        [heroCopy, heroMedia].forEach(function (el) { if (el) el.style.transition = 'none'; });
+
+        function clamp(v) { return Math.min(1, Math.max(0, v)); }
+        function lineReveal(el, vh) {
+          var r = el.getBoundingClientRect();
+          var t = clamp((vh * 0.9 - r.top) / (vh * 0.48));
+          el.style.clipPath = 'inset(0 ' + ((1 - t) * 100).toFixed(2) + '% 0 0)';
+          el.style.transform = 'translateX(' + ((1 - t) * -30).toFixed(1) + 'px)';
+        }
+        function setFinal() {
+          if (heroVid) { heroVid.style.transform = 'scale(1)'; heroVid.style.filter = 'brightness(1.04)'; }
+          if (ghost) ghost.style.transform = 'translateX(-9%)';
+          bandLines.concat(caps).forEach(function (el) { el.style.clipPath = 'inset(0 0% 0 0)'; el.style.transform = 'none'; });
+          if (rail) rail.style.height = '100%';
+          if (hint) hint.style.opacity = '0';
+        }
+
+        var ticking = false;
+        function frame() {
+          ticking = false;
+          if (capture) { setFinal(); return; }
+          var vh = window.innerHeight;
+          if (hero && wide.matches) {
+            var hr = hero.getBoundingClientRect();
+            var total = hr.height - vh;
+            if (total > 0) {
+              var p = clamp(-hr.top / total);
+              if (heroVid) {
+                heroVid.style.transform = 'scale(' + (1.22 - 0.22 * p).toFixed(3) + ')';
+                heroVid.style.filter = 'brightness(' + (0.76 + 0.3 * p).toFixed(3) + ') saturate(' + (0.92 + 0.14 * p).toFixed(3) + ')';
+              }
+              if (ghost) ghost.style.transform = 'translateX(' + (-2 - 9 * p).toFixed(2) + '%)';
+              if (heroCopy) heroCopy.style.transform = 'translateY(' + (-20 * p).toFixed(1) + 'px)';
+              if (heroMedia) heroMedia.style.transform = 'translateY(' + (30 * (1 - p)).toFixed(1) + 'px)';
+              if (hint) hint.style.opacity = String(clamp(1 - p * 4.5));
+            }
+          }
+          bandLines.forEach(function (el) { lineReveal(el, vh); });
+          caps.forEach(function (el) { lineReveal(el, vh); });
+          if (story && wide.matches) {
+            var sr = story.getBoundingClientRect();
+            var st = sr.height - vh;
+            if (st > 0) {
+              var sp = clamp(-sr.top / st);
+              if (rail) rail.style.height = (sp * 100).toFixed(1) + '%';
+              if (phone) phone.style.transform = 'perspective(1150px) rotateY(' + ((0.5 - sp) * 6).toFixed(2) + 'deg)';
+            }
+          }
+        }
+        function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+        document.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        window.addEventListener('load', onScroll);
+        frame();
+        setTimeout(frame, 600);
       })();
     </script>
   </body>
