@@ -581,6 +581,28 @@
       .final-dm a { color: var(--amber); font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(255,183,3,.45); }
       .final-dm a:hover { border-bottom-color: var(--amber); }
     </style>
+      <style>
+      /* ===== R5 · CAPA 3D REAL (Three.js/WebGL) + grano cinematográfico =====
+         Si WebGL no está disponible, la capa nunca se activa y la página
+         queda exactamente como la versión anterior (video y póster). */
+      .nx3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+      #nx3d-hero { z-index: 1; opacity: 0; transition: opacity 1.4s ease .2s; }
+      #nx3d-hero.on { opacity: 1; }
+      .hero-pin .wrap { z-index: 2; }
+      #nx3d-sys { z-index: 0; opacity: 0; transition: opacity 1.2s ease; }
+      #nx3d-sys.on { opacity: .92; }
+      .story-stage .story-grid { position: relative; z-index: 1; }
+      @media (max-width: 920px) {
+        #nx3d-sys.on { opacity: .5; }
+      }
+      body::after {
+        content: ""; position: fixed; inset: -40px; z-index: 95; pointer-events: none; opacity: .05;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body::after { display: none; }
+      }
+    </style>
   </head>
   <body>
     <div id="scrollProgress" aria-hidden="true"></div>
@@ -614,6 +636,7 @@
           <video class="bgvid" muted loop playsinline autoplay preload="metadata" poster="assets/scene-hero-poster.jpg" data-vd="assets/scene-hero.mp4" data-vm="assets/scene-hero-m.mp4"></video>
           <div class="scene-shade"></div>
         </div>
+        <canvas id="nx3d-hero" class="nx3d-canvas" aria-hidden="true"></canvas>
         <div class="hero-ghost" aria-hidden="true">NORONIX OS</div>
         <div class="wrap hero-cine-grid">
           <div class="reveal">
@@ -649,6 +672,7 @@
       <!-- ================= INTERACTIVE DEMO · SCROLLYTELLING ================= -->
       <section class="story" id="demo-sec">
         <div class="story-stage">
+          <canvas id="nx3d-sys" class="nx3d-canvas" aria-hidden="true"></canvas>
           <div class="wrap story-grid">
             <div class="story-copy">
               <p class="sec-num" data-i18n="sec-demo-show-num">01 · LA DEMO · TÓCALA TÚ MISMO</p>
@@ -1848,6 +1872,399 @@
         frame();
         setTimeout(frame, 600);
       })();
+    </script>
+      <script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>
+    <script type="module">
+/* ===== R5 · NORONIX OS 3D — Three.js real, dos escenas =====
+   Héroe: núcleo del sistema con anillos orbitales y partículas en profundidad;
+   la cámara avanza con el scroll del héroe fijado (dolly real) y sigue el ratón.
+   Sistema: cuatro paneles 3D (Agenda · Portal · Cobros · Ingresos) en arco que
+   giran con los pasos de la demo interactiva y acercan el panel activo.
+   Sin WebGL, con ahorro de datos o ante cualquier error: no se activa nada y
+   la página queda como la versión anterior. Movimiento reducido: un cuadro fijo. */
+import * as THREE from 'three';
+
+window.__nx3d = { hero: false, sys: false, sysActive: -1, errors: [] };
+
+(function () {
+  'use strict';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  if (saveData) return;
+
+  function webglOK() {
+    try {
+      var c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+    } catch (e) { return false; }
+  }
+  if (!webglOK()) return;
+
+  var isMobile = window.matchMedia('(max-width: 920px)').matches;
+  var BRAND = 0x2f8fe0, BRAND_LT = 0x6db3f2, AMBER = 0xffb703, NAVY = 0x060f1c;
+
+  function makeRenderer(canvas, dprCap) {
+    var r = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: !isMobile, powerPreference: 'high-performance' });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
+    return r;
+  }
+  function sizeTo(renderer, camera, el) {
+    var w = el.clientWidth || 1, h = el.clientHeight || 1;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  function glowTexture() {
+    var c = document.createElement('canvas'); c.width = c.height = 128;
+    var g = c.getContext('2d');
+    var grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grad.addColorStop(0, 'rgba(255,255,255,1)');
+    grad.addColorStop(0.35, 'rgba(140,190,245,0.55)');
+    grad.addColorStop(1, 'rgba(140,190,245,0)');
+    g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+    var tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+  var GLOW = glowTexture();
+
+  /* ================= HÉROE ================= */
+  var heroState = null;
+  (function initHero() {
+    var canvas = document.getElementById('nx3d-hero');
+    if (!canvas) return;
+    try {
+      var renderer = makeRenderer(canvas, isMobile ? 1.5 : 1.75);
+      var scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(NAVY, 0.028);
+      var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+      camera.position.set(0, 0, 10);
+
+      scene.add(new THREE.AmbientLight(0x8fb8e8, 0.7));
+      var key = new THREE.DirectionalLight(0xbfe0ff, 1.6); key.position.set(4, 6, 8); scene.add(key);
+      var warm = new THREE.PointLight(AMBER, 12, 30); warm.position.set(-5, -3, 3); scene.add(warm);
+
+      var world = new THREE.Group(); scene.add(world);
+
+      /* Anillos orbitales amplios: el túnel de profundidad del héroe */
+      var rings = new THREE.Group();
+      var ringGeo = [];
+      for (var i = 0; i < 5; i++) {
+        var rad = 3.1 + i * 1.15;
+        var geo = new THREE.TorusGeometry(rad, 0.016, 8, 128);
+        ringGeo.push(geo);
+        var mat = new THREE.MeshBasicMaterial({ color: i === 2 ? AMBER : BRAND, transparent: true, opacity: i === 2 ? 0.5 : 0.34 - i * 0.04 });
+        var ring = new THREE.Mesh(geo, mat);
+        ring.position.z = -i * 1.7;
+        ring.rotation.x = 0.42 + i * 0.05;
+        ring.rotation.y = -0.25 + i * 0.07;
+        ring.userData.spin = (i % 2 ? -1 : 1) * (0.05 + i * 0.016);
+        rings.add(ring);
+      }
+      rings.position.set(isMobile ? 0 : 1.6, 0.2, -2);
+      world.add(rings);
+
+      /* Núcleo del sistema: icosaedro en red + centro luminoso */
+      var core = new THREE.Group();
+      var wire = new THREE.LineSegments(
+        new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.12, 1)),
+        new THREE.LineBasicMaterial({ color: BRAND_LT, transparent: true, opacity: 0.85 })
+      );
+      core.add(wire);
+      var inner = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.52, 2),
+        new THREE.MeshStandardMaterial({ color: 0x0e2c52, emissive: BRAND, emissiveIntensity: 0.9, roughness: 0.35, metalness: 0.4 })
+      );
+      core.add(inner);
+      var halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: BRAND, transparent: true, opacity: 0.55, depthWrite: false }));
+      halo.scale.set(5.4, 5.4, 1);
+      core.add(halo);
+      core.position.set(isMobile ? 0.95 : 3.35, isMobile ? 3.1 : 2.9, 0);
+      if (isMobile) core.scale.setScalar(0.55);
+      world.add(core);
+
+      /* Nodos que orbitan el núcleo: los módulos del sistema */
+      var nodes = [];
+      var nodeGeo = new THREE.SphereGeometry(0.075, 12, 12);
+      for (var n = 0; n < 10; n++) {
+        var nm = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: n % 4 === 0 ? AMBER : BRAND_LT }));
+        nm.userData = { a: (n / 10) * Math.PI * 2, r: 1.55 + (n % 3) * 0.28, s: 0.25 + (n % 4) * 0.07, tilt: 0.5 + (n % 3) * 0.3 };
+        core.add(nm); nodes.push(nm);
+      }
+
+      /* Partículas en profundidad que derivan hacia la cámara */
+      var pCount = isMobile ? 380 : 950;
+      var pGeo = new THREE.BufferGeometry();
+      var pos = new Float32Array(pCount * 3);
+      for (var p = 0; p < pCount; p++) {
+        pos[p * 3] = (Math.random() - 0.5) * 30;
+        pos[p * 3 + 1] = (Math.random() - 0.5) * 17;
+        pos[p * 3 + 2] = 6 - Math.random() * 26;
+      }
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      var points = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x9cc8f5, size: 0.075, map: GLOW, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending }));
+      scene.add(points);
+
+      heroState = {
+        canvas: canvas, renderer: renderer, scene: scene, camera: camera,
+        rings: rings, core: core, nodes: nodes, points: points, wire: wire, inner: inner,
+        mx: 0, my: 0, tmx: 0, tmy: 0, visible: true, p: 0
+      };
+      sizeTo(renderer, camera, canvas);
+      canvas.classList.add('on');
+    } catch (e) {
+      window.__nx3d.errors.push('hero: ' + e.message);
+    }
+  })();
+
+  /* ================= SISTEMA (demo) ================= */
+  var LABELS = {
+    en: ['SCHEDULE', 'CLIENT PORTAL', 'PAYMENTS', 'INCOME'],
+    es: ['AGENDA', 'PORTAL DEL CLIENTE', 'COBROS', 'INGRESOS']
+  };
+  function lang() { return document.documentElement.lang === 'es' ? 'es' : 'en'; }
+
+  function panelTexture(num, label, active) {
+    var c = document.createElement('canvas'); c.width = 512; c.height = 672;
+    var g = c.getContext('2d');
+    var grad = g.createLinearGradient(0, 0, 0, 672);
+    grad.addColorStop(0, active ? '#123a6e' : '#0c2242');
+    grad.addColorStop(1, '#071528');
+    g.fillStyle = grad; g.fillRect(0, 0, 512, 672);
+    g.strokeStyle = active ? '#ffb703' : 'rgba(109,179,242,0.85)';
+    g.lineWidth = active ? 7 : 4;
+    g.strokeRect(10, 10, 492, 652);
+    g.fillStyle = active ? '#ffb703' : '#2f8fe0';
+    g.fillRect(10, 10, 492, 14);
+    g.font = '400 190px Anton, "Arial Black", sans-serif';
+    g.fillStyle = active ? 'rgba(255,183,3,0.92)' : 'rgba(109,179,242,0.9)';
+    g.textAlign = 'center';
+    g.fillText(num, 256, 330);
+    g.font = '700 44px Archivo, Arial, sans-serif';
+    g.fillStyle = '#e9f0fa';
+    var words = label.split(' ');
+    if (words.length > 1 && label.length > 12) {
+      g.fillText(words[0], 256, 452);
+      g.fillText(words.slice(1).join(' '), 256, 512);
+    } else {
+      g.fillText(label, 256, 478);
+    }
+    /* glifo geométrico: tres barras ascendentes, sin datos */
+    g.fillStyle = 'rgba(233,240,250,0.28)';
+    g.fillRect(156, 566, 34, 44); g.fillRect(239, 546, 34, 64); g.fillRect(322, 522, 34, 88);
+    var t = new THREE.CanvasTexture(c);
+    t.anisotropy = 4;
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+
+  var sysState = null;
+  (function initSys() {
+    var canvas = document.getElementById('nx3d-sys');
+    if (!canvas) return;
+    try {
+      var renderer = makeRenderer(canvas, isMobile ? 1.5 : 1.75);
+      var scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(NAVY, 0.02);
+      var camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+      camera.position.set(0, 0.3, isMobile ? 8.6 : 7.8);
+
+      scene.add(new THREE.AmbientLight(0x8fb8e8, 0.9));
+      var key = new THREE.DirectionalLight(0xbfe0ff, 1.2); key.position.set(3, 5, 7); scene.add(key);
+
+      var pivot = new THREE.Group();
+      pivot.position.set(isMobile ? 0 : 2.9, isMobile ? 1.9 : 0.15, -1.2);
+      if (isMobile) pivot.scale.setScalar(0.8);
+      scene.add(pivot);
+
+      var pGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: BRAND, transparent: true, opacity: 0.16, depthWrite: false }));
+      pGlow.scale.set(9, 9, 1);
+      pGlow.position.copy(pivot.position);
+      scene.add(pGlow);
+
+      var R = 4.4, panels = [], mats = [];
+      var curLang = lang();
+      for (var i = 0; i < 4; i++) {
+        var a = (i - 1.5) * 0.6;
+        var mat = new THREE.MeshBasicMaterial({ map: panelTexture('0' + (i + 1), LABELS[curLang][i], false), transparent: true, opacity: 0.96 });
+        var panel = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 2.49), mat);
+        panel.position.set(Math.sin(a) * R, 0, Math.cos(a) * R - R);
+        panel.rotation.y = a;
+        panel.userData.baseZ = panel.position.z;
+        var edges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(panel.geometry),
+          new THREE.LineBasicMaterial({ color: BRAND_LT, transparent: true, opacity: 0.35 })
+        );
+        panel.add(edges);
+        pivot.add(panel);
+        panels.push(panel); mats.push(mat);
+      }
+
+      /* polvo tenue detrás de los paneles */
+      var pCount = isMobile ? 120 : 260;
+      var pGeo = new THREE.BufferGeometry();
+      var pos = new Float32Array(pCount * 3);
+      for (var p = 0; p < pCount; p++) {
+        pos[p * 3] = (Math.random() - 0.5) * 16;
+        pos[p * 3 + 1] = (Math.random() - 0.5) * 9;
+        pos[p * 3 + 2] = -2 - Math.random() * 8;
+      }
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      scene.add(new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x9cc8f5, size: 0.06, map: GLOW, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending })));
+
+      sysState = {
+        canvas: canvas, renderer: renderer, scene: scene, camera: camera, pivot: pivot,
+        panels: panels, mats: mats, active: 0, rotY: -(0 - 1.5) * 0.6, visible: false, lang: curLang
+      };
+      sizeTo(renderer, camera, canvas);
+      canvas.classList.add('on');
+      setSysActive(0, true);
+
+      new MutationObserver(function () {
+        var l = lang();
+        if (l !== sysState.lang) {
+          sysState.lang = l;
+          for (var k = 0; k < 4; k++) {
+            var old = sysState.mats[k].map;
+            sysState.mats[k].map = panelTexture('0' + (k + 1), LABELS[l][k], k === sysState.active);
+            sysState.mats[k].needsUpdate = true;
+            if (old) old.dispose();
+          }
+        }
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    } catch (e) {
+      window.__nx3d.errors.push('sys: ' + e.message);
+    }
+  })();
+
+  function setSysActive(i, instant) {
+    if (!sysState) return;
+    if (i === sysState.active && !instant) return;
+    sysState.active = i;
+    window.__nx3d.sysActive = i;
+    sysState.targetRotY = -(i - 1.5) * 0.6;
+    if (instant) sysState.rotY = sysState.targetRotY;
+    for (var k = 0; k < 4; k++) {
+      var old = sysState.mats[k].map;
+      sysState.mats[k].map = panelTexture('0' + (k + 1), LABELS[sysState.lang][k], k === i);
+      sysState.mats[k].needsUpdate = true;
+      if (old) old.dispose();
+      sysState.panels[k].children[0].material.color.setHex(k === i ? AMBER : BRAND_LT);
+      sysState.panels[k].children[0].material.opacity = k === i ? 0.95 : 0.35;
+      sysState.mats[k].opacity = k === i ? 0.97 : 0.5;
+    }
+  }
+
+  /* El paso activo de la demo manda sobre los paneles */
+  var stepObs = new MutationObserver(function () {
+    var on = document.querySelector('.story-step.on');
+    if (!on) return;
+    var idx = Array.prototype.indexOf.call(document.querySelectorAll('.story-step'), on);
+    if (idx >= 0) setSysActive(idx, false);
+  });
+  document.querySelectorAll('.story-step').forEach(function (s) {
+    stepObs.observe(s, { attributes: true, attributeFilter: ['class'] });
+  });
+
+  /* Visibilidad: no renderizar fuera de pantalla */
+  function watchVisibility(state, el) {
+    if (!state || !('IntersectionObserver' in window)) { if (state) state.visible = true; return; }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { state.visible = e.isIntersecting; });
+    }, { rootMargin: '120px 0px' }).observe(el);
+  }
+  watchVisibility(heroState, document.querySelector('.r4-hero'));
+  watchVisibility(sysState, document.querySelector('.story'));
+
+  document.addEventListener('mousemove', function (e) {
+    if (!heroState) return;
+    heroState.tmx = (e.clientX / window.innerWidth - 0.5) * 2;
+    heroState.tmy = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+
+  function heroProgress() {
+    var hero = document.querySelector('.r4-hero');
+    if (!hero) return 0;
+    var r = hero.getBoundingClientRect();
+    var total = r.height - window.innerHeight;
+    if (total <= 0) return Math.min(1, Math.max(0, -r.top / window.innerHeight));
+    return Math.min(1, Math.max(0, -r.top / total));
+  }
+
+  var last = performance.now();
+  function tick(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var t = now / 1000;
+
+    if (heroState && heroState.visible && !document.hidden) {
+      var H = heroState;
+      H.p = heroProgress();
+      H.mx += (H.tmx - H.mx) * 0.045;
+      H.my += (H.tmy - H.my) * 0.045;
+      H.wire.rotation.y = t * 0.22; H.wire.rotation.x = t * 0.13;
+      H.inner.rotation.y = -t * 0.3;
+      H.core.position.y = (isMobile ? 3.1 : 2.9) + Math.sin(t * 0.8) * 0.12;
+      H.nodes.forEach(function (nd) {
+        var u = nd.userData, a = u.a + t * u.s;
+        nd.position.set(Math.cos(a) * u.r, Math.sin(a * 1.3) * u.r * 0.38, Math.sin(a) * u.r * Math.cos(u.tilt));
+      });
+      H.rings.children.forEach(function (ring, i) {
+        ring.rotation.z += ring.userData.spin * dt;
+      });
+      var posAttr = H.points.geometry.attributes.position;
+      var arr = posAttr.array;
+      for (var i = 2; i < arr.length; i += 3) {
+        arr[i] += dt * 0.55;
+        if (arr[i] > 6) arr[i] = -20;
+      }
+      posAttr.needsUpdate = true;
+      /* dolly con el scroll: la cámara entra en la escena */
+      H.camera.position.x = H.mx * 0.55;
+      H.camera.position.y = -H.my * 0.4;
+      H.camera.position.z = 10 - H.p * 3.6;
+      H.camera.lookAt(isMobile ? 0 : 1.2, 0.1, 0);
+      H.rings.rotation.y = H.mx * 0.12;
+      H.renderer.render(H.scene, H.camera);
+      if (!window.__nx3d.hero) window.__nx3d.hero = true;
+    }
+
+    if (sysState && sysState.visible && !document.hidden) {
+      var S = sysState;
+      S.rotY += (S.targetRotY - S.rotY) * 0.06;
+      S.pivot.rotation.y = S.rotY + Math.sin(t * 0.4) * 0.02;
+      S.panels.forEach(function (panel, k) {
+        var target = k === S.active ? panel.userData.baseZ + 0.55 : panel.userData.baseZ;
+        panel.position.z += (target - panel.position.z) * 0.08;
+        var sTarget = k === S.active ? 1.13 : 1.0;
+        var s = panel.scale.x + (sTarget - panel.scale.x) * 0.08;
+        panel.scale.setScalar(s);
+      });
+      S.renderer.render(S.scene, S.camera);
+      if (!window.__nx3d.sys) window.__nx3d.sys = true;
+    }
+
+    if (!reduced) requestAnimationFrame(tick);
+  }
+
+  function onResize() {
+    if (heroState) sizeTo(heroState.renderer, heroState.camera, heroState.canvas);
+    if (sysState) sizeTo(sysState.renderer, sysState.camera, sysState.canvas);
+  }
+  window.addEventListener('resize', onResize);
+
+  if (heroState || sysState) {
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        if (sysState) setSysActive(sysState.active, true);
+        requestAnimationFrame(tick);
+      });
+    } else {
+      requestAnimationFrame(tick);
+    }
+    if (reduced) { requestAnimationFrame(tick); }
+  }
+})();
+
     </script>
   </body>
 </html>
